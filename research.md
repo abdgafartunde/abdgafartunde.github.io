@@ -91,9 +91,20 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
     <div class="editorial-label"><p>Publications</p></div>
     <div class="editorial-content">
       <h2 id="publications-heading">Selected publications</h2>
-      <p class="research-section-intro">Five journal articles spanning optimization, scientific machine learning and numerical simulation. See the complete publication list on <a href="https://scholar.google.com/citations?user=oZ3egAIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <p class="research-section-intro">Five journal articles spanning surface reconstruction, optimization, scientific machine learning and numerical simulation. See the complete publication list on <a href="https://scholar.google.com/citations?user=oZ3egAIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
       <div class="research-publication-list">
+
+        <article class="research-publication">
+          <time datetime="2027">2027</time>
+          <div>
+            <h3>Robust implicit surface reconstruction from complex point clouds and shape transformation via a modified Allen&ndash;Cahn equation</h3>
+            <p class="research-authors">He J. and <strong>Tiamiyu A.T.</strong></p>
+            <p class="research-venue"><em>Engineering Analysis with Boundary Elements</em>, Vol. 194, Article 107199 (January 2027 issue)</p>
+            <p class="research-annotation">A modified Allen&ndash;Cahn formulation for reconstructing implicit surfaces from complex point clouds and transforming shapes.</p>
+            <a class="research-record-link" href="https://doi.org/10.1016/j.enganabound.2026.107199" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
         <article class="research-publication">
           <time datetime="2026">2026</time>
@@ -114,17 +125,6 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
             <p class="research-venue"><em>AIMS Mathematics</em>, Vol. 11, No. 4, pp. 10908&ndash;10935</p>
             <p class="research-annotation">An accelerated step-length strategy with convergence analysis and numerical tests for signal reconstruction and machine learning problems.</p>
             <a class="research-record-link" href="https://doi.org/10.3934/math.2026448" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="research-publication">
-          <time datetime="2026">2026</time>
-          <div>
-            <h3>Combined effects of anisotropic permeability, chemical reaction, and dual stratifications on unsteady free convection around a vertical circular cylinder</h3>
-            <p class="research-authors">Adeniyan A., Rauf Q.O., and <strong>Tiamiyu A.T.</strong></p>
-            <p class="research-venue"><em>International Journal of Mathematical Sciences and Optimization: Theory and Applications</em>, Vol. 12, No. 1, pp. 104&ndash;128</p>
-            <p class="research-annotation">An adaptive collocation study of unsteady free convection in an anisotropic porous medium, including global parameter-sensitivity analysis.</p>
-            <a class="research-record-link" href="https://doi.org/10.5281/zenodo.20467246" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 

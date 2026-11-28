@@ -1,3 +1,6 @@
+- date: "2026-11"
+  label: November 2026
+  text: 'New <a href="https://doi.org/10.1016/j.enganabound.2026.107199" target="_blank" rel="noopener">journal article</a> with Jilong He on implicit surface reconstruction and shape transformation, in <em>Engineering Analysis with Boundary Elements</em> (January 2027 issue).'
 - date: "2026-11-09"
   label: November 2026
   text: 'Released <a href="https://github.com/abdgafartunde/ertkit/releases/tag/v0.1.1" target="_blank" rel="noopener">ertkit v0.1.1</a>, with fixes for synthetic-data screening and smooth-inversion reporting, verified against pyGIMLi and SimPEG.'
