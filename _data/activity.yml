@@ -1,3 +1,6 @@
+- date: "2026-12-03"
+  label: December 2026
+  text: 'Released <a href="/research/seismic-inversion-ml/">Seismic Inversion ML v0.1.0</a>, a Python toolkit for recovering subsurface wave speeds from seismic recordings.'
 - date: "2026-11"
   label: November 2026
   text: 'New <a href="https://doi.org/10.1016/j.enganabound.2026.107199" target="_blank" rel="noopener">journal article</a> with Jilong He on implicit surface reconstruction and shape transformation, in <em>Engineering Analysis with Boundary Elements</em> (January 2027 issue).'

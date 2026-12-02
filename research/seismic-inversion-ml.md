@@ -4,7 +4,7 @@ page_class: post-article
 permalink: /research/seismic-inversion-ml/
 title: "Seismic Inversion ML"
 eyebrow: "Research software"
-description: "How accurately can we recover underground wave speeds from seismic recordings?"
+description: "Classical, learned and hybrid methods for 2D acoustic inversion"
 seo_description: "A Python toolkit compares classical, learned and hybrid seismic inversion. Synthetic experiments reveal when a closer waveform fit can hide a poorer model at depth."
 image: /assets/images/seismic-inversion-ml-transfer.png
 image_width: 1995
@@ -12,7 +12,7 @@ image_height: 1102
 image_alt: "Known curved and faulted layers compared with three velocity reconstructions."
 ---
 
-Seismic receivers record changes in pressure as waves travel through the ground. The recordings depend on the speed of the waves along their paths. I built Seismic Inversion ML to study how much of the underground velocity structure we can recover from those measurements. With synthetic data, we know the velocity model that produced each recording, so we can check how closely a reconstruction matches it.
+How accurately can we recover underground wave speeds from seismic recordings? Receivers measure changes in pressure as waves pass, and those traces depend on the wave speeds along their paths. I built Seismic Inversion ML, a Python toolkit, to compare three ways of recovering those speeds. With synthetic data, we know the model that produced each recording, so we can measure how closely a reconstruction matches it, including at depth.
 
 ## Three ways to reconstruct the same ground
 

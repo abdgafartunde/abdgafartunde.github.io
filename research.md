@@ -199,7 +199,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           </div>
         </article>
         <article>
-          <p class="research-project-meta">Scientific machine learning · Active</p>
+          <p class="research-project-meta">Computational geophysics · Active</p>
           <h3><a href="{{ '/research/seismic-inversion-ml/' | relative_url }}">Seismic Inversion ML</a></h3>
           <p>Recovering subsurface wave speeds from seismic recordings using classical full-waveform inversion, neural networks and hybrid refinement.</p>
           <div class="research-project-links">
