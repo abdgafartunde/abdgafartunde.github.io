@@ -199,9 +199,13 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           </div>
         </article>
         <article>
-          <p class="research-project-meta">Scientific machine learning · In development</p>
-          <h3><a href="https://github.com/abdgafartunde/seismic-inversion-ml" target="_blank" rel="noopener">Seismic Inversion ML</a></h3>
-          <p>Physics-informed and data-driven methods for recovering subsurface velocity models from seismic measurements.</p>
+          <p class="research-project-meta">Scientific machine learning · Active</p>
+          <h3><a href="{{ '/research/seismic-inversion-ml/' | relative_url }}">Seismic Inversion ML</a></h3>
+          <p>Recovering subsurface wave speeds from seismic recordings using classical full-waveform inversion, neural networks and hybrid refinement.</p>
+          <div class="research-project-links">
+            <a href="https://github.com/abdgafartunde/seismic-inversion-ml/releases/tag/v0.1.0" target="_blank" rel="noopener">GitHub release <span aria-hidden="true">↗</span></a>
+            <a href="https://doi.org/10.5281/zenodo.24755914" target="_blank" rel="noopener">Zenodo <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
     </div>
