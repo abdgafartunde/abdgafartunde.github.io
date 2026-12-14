@@ -27,7 +27,7 @@ In the first release, I trained the network on 2,000 examples with flat layers. 
   <figcaption>Two separate synthetic examples make the shapes easier to compare. From left to right, each row shows the known velocity model, classical inversion, the network prediction and hybrid refinement. Colour gives wave speed in m/s. <a href="{{ page.image | relative_url }}">Open the full-size figure</a>.</figcaption>
 </figure>
 
-The initial experiments raised a question about how much the starting prediction matters. In v0.2.0, I compared wider and compact neural predictors on 32 flat and 32 curved models from OpenFWI. On the curved models, with the same solver budget, starting full-waveform inversion from the wider predictor reduced mean absolute velocity error by **7.70%** compared with starting from the compact predictor. The software companion gives the formulation, reconstructions and uncertainty intervals for the comparisons. [Read the software companion (PDF)](https://github.com/abdgafartunde/fwikit/releases/download/v0.2.0/fwikit-software-companion.pdf)
+The initial experiments raised a question about how much the starting prediction matters. In v0.2.0, I compared wider and compact neural predictors on 32 flat and 32 curved models from OpenFWI. On the curved models, with the same solver budget, starting full-waveform inversion from the wider predictor reduced mean absolute velocity error by **7.70%** compared with starting from the compact predictor. The software companion gives the formulation, reconstructions and uncertainty intervals, along with a short guide to running the software. [Read the software companion on Zenodo](https://zenodo.org/records/25182105#record-files)
 
 ## Try a reconstruction
 

@@ -72,4 +72,4 @@ Classical FWI is iterative and gradient-based. The emerging research direction c
 
 Each of these directions is active, and none has displaced classical FWI in production workflows. Hybrid methods that combine adjoint-based optimization with learned components are a focused research direction because they retain the governing physics while using data to improve initialization, parametrization, or regularization.
 
-*December 2026 update. I tested this hybrid approach in [Seismic Inversion ML]({{ '/research/seismic-inversion-ml/' | relative_url }}). On four synthetic models with curved layers, refining the network’s prediction improved the fit to the late arrivals while increasing the velocity error at depth.*
+*December 2026 update. I tested this hybrid approach in the first release of [FWIKit]({{ '/research/seismic-inversion-ml/' | relative_url }}). Across four synthetic models with curved layers, refining the network’s prediction improved the fit to the late arrivals while increasing the velocity error at depth.*
