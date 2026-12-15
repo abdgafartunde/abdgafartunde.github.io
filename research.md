@@ -111,7 +111,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           <div>
             <h3>A new spectral conjugate gradient method for convex constrained monotone nonlinear equations with application to image restoration</h3>
             <p class="research-authors">Abdullahi M., Pan K., Halilu A.S., Abubakar A.B., <strong>Tiamiyu A.T.</strong>, and Al-Yaari A.</p>
-            <p class="research-venue"><em>Japan Journal of Industrial and Applied Mathematics</em>, Vol. 43, No. 2</p>
+            <p class="research-venue"><em>Japan Journal of Industrial and Applied Mathematics</em>, Vol. 43, No. 2, Article 39</p>
             <p class="research-annotation">A spectral conjugate gradient algorithm for constrained nonlinear equation systems, tested on image deblurring and compressed signal recovery.</p>
             <a class="research-record-link" href="https://doi.org/10.1007/s13160-026-00778-x" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
           </div>
@@ -133,7 +133,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           <div>
             <h3>Physics-informed neural networks in iterative form of nonlinear equations for numerical algorithms and simulations of delay differential equations</h3>
             <p class="research-authors">He J. and <strong>Tiamiyu A.T.</strong></p>
-            <p class="research-venue"><em>Physica A: Statistical Mechanics and its Applications</em></p>
+            <p class="research-venue"><em>Physica A: Statistical Mechanics and its Applications</em>, Vol. 660, Article 130368</p>
             <p class="research-annotation">Physics-informed methods for differential equations with time-delay terms, with examples from population dynamics, control, and epidemic modelling.</p>
             <a class="research-record-link" href="https://doi.org/10.1016/j.physa.2025.130368" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
           </div>
@@ -144,7 +144,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           <div>
             <h3>Numerical simulation of time-dependent non-Newtonian compressible fluid flow in porous media: finite element method and time integration approach</h3>
             <p class="research-authors">Ahmad S. and <strong>Tiamiyu A.T.</strong></p>
-            <p class="research-venue"><em>International Communications in Heat and Mass Transfer</em></p>
+            <p class="research-venue"><em>International Communications in Heat and Mass Transfer</em>, Vol. 159, Part A, Article 107934</p>
             <p class="research-annotation">Finite element simulation of compressible non-Newtonian flow through porous media, with relevance to reservoir simulation and industrial filtration.</p>
             <a class="research-record-link" href="https://doi.org/10.1016/j.icheatmasstransfer.2024.107934" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
           </div>

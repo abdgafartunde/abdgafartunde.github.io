@@ -68,14 +68,13 @@
                     {% if site.social.linkedin %}<a href="https://linkedin.com/in/{{ site.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
                     {% if site.social.orcid %}<a href="https://orcid.org/{{ site.social.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
                 </nav>
+                <a class="back-to-top" id="backToTop" href="#main-content" aria-label="Back to top">
+                    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 10.5 8 5.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Back to top</span>
+                </a>
             </div>
         </div>
     </footer>
-
-    <!-- Back to Top -->
-    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 10.5 8 5.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
 
     <!-- Scripts -->
     <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -7,11 +7,11 @@
 #   each post on the date in its front matter. No commits are needed. A second
 #   run 90 minutes later covers the occasional scheduled run GitHub drops.
 #
-# CV.pdf is compiled from CV.tex during every build, so the site always has
-# the latest CV. Edit CV.tex; the PDF in your working copy is for local preview.
+# Every build tries to compile CV.pdf from CV.tex. A fallback must match the
+# current source. Edit CV.tex and use the local PDF for preview.
 #
 # Every build checks internal links, HTML and structural accessibility before
-# its artifact can be deployed. Pull requests run the same checks, without deploying.
+# its artifact can be deployed. Pushes and pull requests also check scheduled posts.
 # You can also trigger a build manually from the Actions tab.
 
 name: Build and Deploy Site
@@ -70,8 +70,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
 
-      # If TeX Live or compilation fails, fall back to the currently live CV.
-      # The checks below still require the download link to resolve.
+      # If TeX Live or compilation fails, use the live CV only when its source matches.
       - name: Install TeX Live for the CV
         continue-on-error: true
         uses: zauguin/install-texlive@v4
@@ -94,9 +93,21 @@ jobs:
       - name: Check internal links, HTML and accessibility
         run: npm run check:site
 
+      - name: Validate scheduled posts
+        if: github.event_name != 'schedule'
+        env:
+          JEKYLL_ENV: production
+        run: |
+          preview_dir=$(mktemp -d "$RUNNER_TEMP/website-scheduled.XXXXXX")
+          bundle exec jekyll build --trace --future --destination "$preview_dir"
+          npm run build:social-images -- "$preview_dir"
+          npm run check:site -- "$preview_dir"
+
       - name: Upload site artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
   deploy:
     if: github.event_name != 'pull_request'

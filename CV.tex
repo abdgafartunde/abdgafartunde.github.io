@@ -23,7 +23,8 @@
     linkcolor=linkblue,
     urlcolor=linkblue,
     pdfauthor={Abd'gafar Tunde Tiamiyu},
-    pdftitle={CV - Abd'gafar Tunde Tiamiyu}
+    pdftitle={CV - Abd'gafar Tunde Tiamiyu},
+    pdfinfo={CVSourceFingerprint={\pdfmdfivesum file {\jobname.tex}}}
 }
 
 % Section formatting
@@ -47,8 +48,8 @@
     \end{minipage}\par
 }
 
-\newcommand{\publication}[4]{%
-    \item #1, ``#2,'' \textit{#3}, #4.%
+\newcommand{\publication}[5]{%
+    \item #1, ``#2,'' \textit{#3}, #4.~\href{https://doi.org/#5}{[DOI]}%
 }
 
 % Header
@@ -124,7 +125,7 @@ Partial differential equations
 \begin{cventry}{Doctoral Researcher}{Aug 2021 -- Jul 2025}{The Chinese University of Hong Kong}{Hong Kong}
 \begin{itemize}[nosep, leftmargin=1.5em]
     \item Developed novel variational inversion schemes using adaptive primal-dual hybrid gradient methods, mitigating ill-posedness and nonlinearity in EIT reconstructions
-    \item Integrated deep neural networks with physics-oriented models, improving accuracy by 15\% in noisy and incomplete measurement datasets
+    \item Combined deep neural networks with physics-based models for EIT reconstruction from noisy and incomplete measurements
     \item Devised data-driven approaches for learning multi-parameter total variation-like regularizers via convex optimization
     \item Conducted numerical experiments on synthetic and experimental data, demonstrating robustness to high noise levels and partial measurements
 \end{itemize}
@@ -133,7 +134,7 @@ Partial differential equations
 
 \begin{cventry}{Visiting Researcher}{Oct 2023 -- Jun 2024}{University of Graz}{Graz, Austria}
 \begin{itemize}[nosep, leftmargin=1.5em]
-    \item Developed primal-dual algorithms with learned regularizers for EIT, improving reconstruction accuracy by 5\% over traditional methods
+    \item Developed primal-dual algorithms that use learned regularizers for EIT reconstruction
     \item Implemented GPU-accelerated TensorFlow models for real-time imaging
     \item Collaborated with Professor Kristian Bredies on algorithm development for EIT
 \end{itemize}
@@ -152,16 +153,30 @@ Partial differential equations
 %----------------------------------------------------------------------
 
 \begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
-    \publication{He J. and \textbf{Tiamiyu A.T.}}{Robust implicit surface reconstruction from complex point clouds and shape transformation via a modified Allen--Cahn equation}{Engineering Analysis with Boundary Elements, Vol.~194, Article 107199}{2027}
+    \publication{He J. and \textbf{Tiamiyu A.T.}}
+        {Robust implicit surface reconstruction from complex point clouds and shape transformation via a modified Allen--Cahn equation}
+        {Engineering Analysis with Boundary Elements, Vol.~194, Article 107199}
+        {2027}{10.1016/j.enganabound.2026.107199}
 
-    \publication{Abdullahi M., Pan K., Halilu A.S., Abubakar A.B., \textbf{Tiamiyu A.T.}, and Al-Yaari A.}{A new spectral conjugate gradient method for convex constrained monotone nonlinear equations with application to image restoration}{Japan Journal of Industrial and Applied Mathematics, Vol.~43, No.~2}{2026}
-    
-    \publication{Abdullahi M., Halilu A.S., Saleh M.A., Almaymuni A.Z., Siamakani S.Y.M., \textbf{Tiamiyu A.T.}, and Ibrahim S.M.}{Accelerated double step-length method for solving monotone nonlinear equations with convex-constraint and application}{AIMS Mathematics, Vol.~11, No.~4, pp.~10908--10935}{2026}
-    
-    \publication{He J. and \textbf{Tiamiyu A.T.}}{Physics-informed neural networks in iterative form of nonlinear equations for numerical algorithms and simulations of delay differential equations}{Physica A: Statistical Mechanics and its Applications}{2025}
-    
-    \publication{Ahmad S. and \textbf{Tiamiyu A.T.}}{Numerical simulation of time-dependent non-Newtonian compressible fluid flow in porous media: finite element method and time integration approach}{International Communications in Heat and Mass Transfer}{2024}
-    
+    \publication{Abdullahi M., Pan K., Halilu A.S., Abubakar A.B., \textbf{Tiamiyu A.T.}, and Al-Yaari A.}
+        {A new spectral conjugate gradient method for convex constrained monotone nonlinear equations with application to image restoration}
+        {Japan Journal of Industrial and Applied Mathematics, Vol.~43, No.~2, Article 39}
+        {2026}{10.1007/s13160-026-00778-x}
+
+    \publication{Abdullahi M., Halilu A.S., Saleh M.A., Almaymuni A.Z., Siamakani S.Y.M., \textbf{Tiamiyu A.T.}, and Ibrahim S.M.}
+        {Accelerated double step-length method for solving monotone nonlinear equations with convex-constraint and application}
+        {AIMS Mathematics, Vol.~11, No.~4, pp.~10908--10935}
+        {2026}{10.3934/math.2026448}
+
+    \publication{He J. and \textbf{Tiamiyu A.T.}}
+        {Physics-informed neural networks in iterative form of nonlinear equations for numerical algorithms and simulations of delay differential equations}
+        {Physica A: Statistical Mechanics and its Applications, Vol.~660, Article 130368}
+        {2025}{10.1016/j.physa.2025.130368}
+
+    \publication{Ahmad S. and \textbf{Tiamiyu A.T.}}
+        {Numerical simulation of time-dependent non-Newtonian compressible fluid flow in porous media: finite element method and time integration approach}
+        {International Communications in Heat and Mass Transfer, Vol.~159, Part A, Article 107934}
+        {2024}{10.1016/j.icheatmasstransfer.2024.107934}
 \end{enumerate}
 
 \vspace{4pt}

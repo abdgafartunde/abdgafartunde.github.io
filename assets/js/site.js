@@ -79,8 +79,7 @@
             return normalizeSearch(entry.getAttribute('data-search'));
         });
 
-        function filterEssays(updateUrl) {
-            if (updateUrl) visibleLimit = pageSize;
+        function filterEssays() {
             var terms = normalizeSearch(search.value).trim().split(/\s+/).filter(Boolean);
             var matchingEntries = [];
             entries.forEach(function (entry, index) {
@@ -101,50 +100,60 @@
             seeMore.hidden = !hasMore;
             noResults.hidden = count !== 0;
 
-            if (updateUrl) {
-                var url = new URL(window.location.href);
-                if (activeTopic === 'all') url.searchParams.delete('topic');
-                else url.searchParams.set('topic', activeTopic);
-                if (search.value.trim()) url.searchParams.set('q', search.value.trim());
-                else url.searchParams.delete('q');
-                // Filtering remains usable when history updates are restricted.
-                try { window.history.replaceState(null, '', url); } catch (error) {}
-            }
             return matchingEntries;
         }
 
-        function readFiltersFromUrl() {
+        function saveBrowseState() {
+            var url = new URL(window.location.href);
+            if (activeTopic === 'all') url.searchParams.delete('topic');
+            else url.searchParams.set('topic', activeTopic);
+            if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+            else url.searchParams.delete('q');
+            // Keep the expanded count with this history entry without changing shareable links.
+            var state = Object.assign({}, window.history.state, { blogVisibleLimit: visibleLimit });
+            try { window.history.replaceState(state, '', url); } catch (error) {}
+        }
+
+        function applyFilters() {
+            visibleLimit = pageSize;
+            filterEssays();
+            saveBrowseState();
+        }
+
+        function restoreBrowseState() {
             var parameters = new URL(window.location.href).searchParams;
             var requestedTopic = parameters.get('topic');
             activeTopic = topicButtons.some(function (button) {
                 return button.getAttribute('data-topic') === requestedTopic;
             }) ? requestedTopic : 'all';
             search.value = parameters.get('q') || '';
-            visibleLimit = pageSize;
-            filterEssays(false);
+            var savedLimit = window.history.state && window.history.state.blogVisibleLimit;
+            visibleLimit = Number.isSafeInteger(savedLimit) && savedLimit >= pageSize ? savedLimit : pageSize;
+            filterEssays();
         }
 
         topicButtons.forEach(function (button) {
             button.addEventListener('click', function () {
                 activeTopic = button.getAttribute('data-topic');
-                filterEssays(true);
+                applyFilters();
             });
         });
-        search.addEventListener('input', function () { filterEssays(true); });
+        search.addEventListener('input', applyFilters);
         seeMore.addEventListener('click', function () {
             var firstNewIndex = visibleLimit;
             visibleLimit += pageSize;
-            var firstNewEntry = filterEssays(false)[firstNewIndex];
+            var firstNewEntry = filterEssays()[firstNewIndex];
+            saveBrowseState();
             if (firstNewEntry) firstNewEntry.querySelector('h3 a').focus();
         });
         document.getElementById('blogReset').addEventListener('click', function () {
             search.value = '';
             activeTopic = 'all';
-            filterEssays(true);
+            applyFilters();
             search.focus();
         });
-        window.addEventListener('popstate', readFiltersFromUrl);
-        readFiltersFromUrl();
+        window.addEventListener('popstate', restoreBrowseState);
+        restoreBrowseState();
         blogControls.hidden = false;
     }
 
@@ -172,7 +181,8 @@
     }
     window.addEventListener('scroll', updateBackToTop, { passive: true });
     updateBackToTop();
-    backToTop.addEventListener('click', function () {
+    backToTop.addEventListener('click', function (event) {
+        event.preventDefault();
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.getElementById('main-content').focus({ preventScroll: true });
         window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });

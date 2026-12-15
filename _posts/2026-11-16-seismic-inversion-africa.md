@@ -3,8 +3,10 @@ layout: post
 title: "Seismic Inversion and the Mathematics of Oil Exploration in Africa"
 description: "Nigeria reported 37.01 billion barrels of oil and condensate reserves at the start of 2026. Seismic inversion helps characterize the subsurface structures associated with those resources."
 date: 2026-11-16
+last_modified_at: 2026-12-14
 author: "Abd'gafar Tunde Tiamiyu"
 tags: [Inverse Problems, Geophysics, Scientific Machine Learning, Applied Mathematics]
+search_keywords: [FWIKit]
 math: true
 ---
 

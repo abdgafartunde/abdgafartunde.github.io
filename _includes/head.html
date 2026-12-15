@@ -101,6 +101,23 @@ MathJax = {
     fontCache: 'global',
     scale: 1.0
   },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        // Keyboard users need a tab stop only when an equation can scroll.
+        var equationObserver = new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var equation = entry.target;
+            if (equation.scrollWidth > equation.clientWidth) equation.tabIndex = 0;
+            else equation.removeAttribute('tabindex');
+          });
+        });
+        document.querySelectorAll('mjx-container[jax="SVG"][display="true"]').forEach(function (equation) {
+          equationObserver.observe(equation);
+        });
+      });
+    }
+  },
   options: {
     renderActions: {
       addMenu: [0, '', '']

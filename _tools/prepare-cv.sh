@@ -17,7 +17,7 @@ valid_pdf() {
 }
 
 compiled="$workdir/$(basename "${source_file%.tex}").pdf"
-if latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$workdir" "$source_file" && valid_pdf "$compiled"; then
+if latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir="$workdir" "$source_file" && valid_pdf "$compiled"; then
     candidate="$compiled"
     echo 'CV.pdf compiled and validated.'
 else
@@ -25,7 +25,14 @@ else
     candidate="$workdir/fallback.pdf"
     curl --fail --silent --show-error --location --retry 2 --output "$candidate" "$fallback_url"
     valid_pdf "$candidate" || { echo 'Downloaded CV is not a valid, complete PDF; stopping publication.' >&2; exit 1; }
-    echo 'Fallback CV downloaded and validated.'
+    source_fingerprint=$(openssl dgst -md5 < "$source_file" | awk '{print tolower($NF)}')
+    fallback_fingerprint=$(LC_ALL=C pdfinfo -custom "$candidate" |
+        sed -n 's/^CVSourceFingerprint:[[:space:]]*//p' | tr '[:upper:]' '[:lower:]')
+    if [[ -z "$source_fingerprint" || "$fallback_fingerprint" != "$source_fingerprint" ]]; then
+        echo 'The live CV does not match the current LaTeX source. A fresh compilation is required.' >&2
+        exit 1
+    fi
+    echo 'The fallback CV matches the current LaTeX source.'
 fi
 
 # Only replace the destination after validation; keep partial files out of builds.

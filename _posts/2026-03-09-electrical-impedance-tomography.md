@@ -3,6 +3,7 @@ layout: post
 title: "Electrical Impedance Tomography: Seeing Through the Body with Mathematics"
 description: "How mathematicians and engineers use tiny electrical currents to image the inside of the human body, and why the mathematics behind it is so challenging."
 date: 2026-03-09
+last_modified_at: 2026-12-15
 author: "Abd'gafar Tunde Tiamiyu"
 tags: [EIT, Medical Imaging, Inverse Problems]
 math: true
@@ -92,19 +93,19 @@ $$
 
 where $$J$$ is the Jacobian at $$\sigma_0$$. Regularized linearized methods can be fast, but their accuracy deteriorates as the neglected nonlinear terms grow relative to noise and modelling error.
 
-**Nonlinear iterative methods.** These solve the full nonlinear problem by iterating. At each step, you compute the forward solution, compare it with measured data, and update $$\sigma$$ based on the mismatch. Gauss-Newton methods are the most common:
+**Nonlinear iterative methods.** These solve the full nonlinear problem by iterating. At each step, you compute the forward solution, compare it with measured data, and update $\sigma$ based on the mismatch. A regularized Gauss–Newton step takes the form
 
 $$
 \begin{aligned}
-\delta\sigma_k
-&=\left(J_k^T\Gamma^{-1}J_k+\alpha R^T R\right)^{-1}
-\left[J_k^T\Gamma^{-1}\bigl(U^{\mathrm{meas}}-U(\sigma_k)\bigr)
--\alpha R^T R(\sigma_k-\sigma_{\mathrm{ref}})\right],\\
-\sigma_{k+1}&=\sigma_k+s_k\delta\sigma_k,
+r_k &= U^{\mathrm{meas}}-U(\sigma_k),\\
+A_k &= J_k^T\Gamma^{-1}J_k+\alpha R^T R,\\
+A_k\,\delta\sigma_k &= J_k^T\Gamma^{-1}r_k\\
+  &\quad {}-\alpha R^T R(\sigma_k-\sigma_{\mathrm{ref}}),\\
+\sigma_{k+1} &= \sigma_k+s_k\delta\sigma_k,
 \end{aligned}
 $$
 
-where $$\Gamma$$ is the voltage-noise covariance, $$J_k$$ is the Jacobian, the quadratic penalty is $$\lVert R(\sigma-\sigma_{\rm ref})\rVert^2$$, and $$s_k$$ is chosen by a line search or trust-region rule. Positivity can be imposed by constraints or a transformed parameterization. Nonlinear iteration can reduce linearization error, but its benefit depends on initialization, noise, and modelling error.
+Here $r_k$ is the voltage residual, $\Gamma$ is the voltage-noise covariance, and $J_k$ is the Jacobian at $\sigma_k$. The matrix $A_k$ includes the contribution from the quadratic penalty $\lVert R(\sigma-\sigma_{\rm ref})\rVert^2$. The step length $s_k$ is chosen by a line search or trust-region rule. Positivity can be imposed by constraints or a transformed parameterization. Nonlinear iteration can reduce linearization error, but its benefit depends on initialization, noise, and modelling error.
 
 **Direct methods.** These bypass iterative optimization by using analytical structure. D-bar methods construct a nonlinear scattering transform from boundary data and recover a regularized conductivity through a non-iterative reconstruction pipeline. They are one family among several direct methods, and practical implementations must address noise, electrode data, dimension-specific theory, and incomplete boundary coverage.
 

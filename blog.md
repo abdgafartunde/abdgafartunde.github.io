@@ -63,7 +63,7 @@ seo_description: "Blog by A.T. Tiamiyu covering inverse problems, scientific com
         {% assign post_tags = post.tags | join: ' ' %}
         {% assign assigned_topics = post_topics | split: ' ' %}
         {% capture topic_titles %}{% for topic in site.data.blog_topics %}{% if assigned_topics contains topic.id %}{{ topic.title }} {% endif %}{% endfor %}{% endcapture %}
-        {% capture search_text %}{{ post.title }} {{ post.description }} {{ post_tags }} {{ topic_titles }}{% endcapture %}
+        {% capture search_text %}{{ post.title }} {{ post.description }} {{ post_tags }} {{ topic_titles }} {{ post.search_keywords | join: ' ' }}{% endcapture %}
         <article data-blog-entry data-topics="{{ post_topics | strip }}" data-search="{{ search_text | strip | escape }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
           <div>
