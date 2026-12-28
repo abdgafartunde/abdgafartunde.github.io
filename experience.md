@@ -185,11 +185,13 @@ seo_description: "A.T. Tiamiyu’s research experience at Jilin University, doct
     <div class="editorial-content">
       <h2 id="skills-heading">Technical skills</h2>
       <div class="experience-skill-groups">
+        <article><h3>Optimization problems</h3><p>Smooth and nonsmooth problems in convex and nonconvex settings</p></article>
+        <article><h3>Optimization methods</h3><p>Gradient and quasi-Newton methods, forward–backward splitting, primal–dual splitting and ADMM</p></article>
         <article><h3>Numerical methods</h3><p>Finite elements, finite differences, time integration and iterative solvers</p></article>
-        <article><h3>Optimization</h3><p>Gradient, quasi-Newton and primal-dual methods</p></article>
-        <article><h3>Programming</h3><p>Python, MATLAB, C++</p></article>
         <article><h3>Scientific computing</h3><p>NumPy, SciPy, pandas, Maple</p></article>
-        <article><h3>Image processing and deep learning</h3><p>OpenCV, scikit-image, PyTorch, TensorFlow</p></article>
+        <article><h3>Image processing</h3><p>OpenCV, scikit-image</p></article>
+        <article><h3>Deep learning</h3><p>PyTorch, TensorFlow</p></article>
+        <article><h3>Programming</h3><p>Python, MATLAB, C++</p></article>
         <article><h3>Research tools</h3><p>Git for version control and LaTeX for scientific typesetting</p></article>
       </div>
     </div>
