@@ -3,15 +3,18 @@
 \documentclass[11pt,a4paper]{article}
 
 % Packages
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.9in,headheight=15pt]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{fontawesome5}
+\usepackage{tabularx}
 \usepackage[T1]{fontenc}
 \usepackage{times}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\raggedbottom
 
 % Colors
 \definecolor{navyblue}{RGB}{0,51,102}
@@ -33,12 +36,6 @@
     {}{0em}{}[\titlerule]
 \titlespacing*{\section}{0pt}{12pt}{6pt}
 
-% Subsection formatting
-\titleformat{\subsection}
-    {\normalsize\bfseries}
-    {}{0em}{}
-\titlespacing*{\subsection}{0pt}{8pt}{4pt}
-
 % Custom commands
 \newenvironment{cventry}[4]{%
     \par\noindent\begin{minipage}{\linewidth}%
@@ -52,7 +49,10 @@
     \item #1, ``#2,'' \textit{#3}, #4.~\href{https://doi.org/#5}{[DOI]}%
 }
 
-% Header
+\newcommand{\software}[3]{%
+    \item[\href{https://doi.org/10.5281/zenodo.#2}{#1}] #3%
+}
+
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
@@ -74,85 +74,59 @@
     \faGithub\ \href{https://github.com/abdgafartunde}{abdgafartunde}
 \end{center}
 
-%----------------------------------------------------------------------
-\section{Professional Summary}
-%----------------------------------------------------------------------
+\section{Research Profile}
 
-Postdoctoral researcher with expertise in inverse problems, numerical analysis, computational mathematics, and scientific machine learning. PhD from The Chinese University of Hong Kong with dissertation on novel regularization and deep learning approaches for Electrical Impedance Tomography (EIT). Developed variational inversion schemes, primal-dual algorithms, and data-driven regularizers. Author of multiple peer-reviewed publications with experience in international collaboration. Proficient in Python, MATLAB, PyTorch, and TensorFlow.
+{\raggedright My research spans computational inverse problems, regularization theory, mathematical optimization, numerical analysis and scientific machine learning.\par}
 
-%----------------------------------------------------------------------
-\section{Research Interests}
-%----------------------------------------------------------------------
-
-Inverse problems and regularization theory \textbullet\ 
-Scientific machine learning \textbullet\ 
-Deep learning for computational imaging \textbullet\ 
-Numerical optimization \textbullet\ 
-Partial differential equations
-
-%----------------------------------------------------------------------
-\section{Education}
-%----------------------------------------------------------------------
-
-\begin{cventry}{PhD in Mathematics}{Aug 2021 -- Jul 2025}{The Chinese University of Hong Kong, Department of Mathematics}{Hong Kong}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item \textit{Dissertation:} Novel regularization and deep learning approaches for electrical impedance tomography (EIT) problems with partial measurement data
-    \item \textit{Advisor:} Professor Jun Zou (Fellow of SIAM and AMS)
-    \item \textit{Funding:} Hong Kong PhD Fellowship Scheme (RGC)
-\end{itemize}
-\end{cventry}
-\vspace{6pt}
-
-\begin{cventry}{B.Tech in Mathematics (First Class Honours)}{Oct 2012 -- Nov 2017}{Federal University of Technology, Department of Mathematics}{Minna, Nigeria}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item MTN Foundation Scholarship for Academic Excellence
-\end{itemize}
-\end{cventry}
-
-%----------------------------------------------------------------------
 \section{Research Experience}
-%----------------------------------------------------------------------
 
-\begin{cventry}{Postdoctoral Researcher}{Jan 2026 -- Present}{Jilin University, School of Mathematics}{Changchun, China}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Research on inverse problems, regularization methods, and scientific machine learning
-    \item Developing optimization techniques for variational and convex problems with applications in SciML
-    \item Deep learning approaches for computational imaging
-\end{itemize}
+\begin{cventry}{Postdoctoral Researcher}{Jan 2026 -- Present}{School of Mathematics, Jilin University}{Changchun, China}
+I develop and analyse numerical methods for partial differential equations, inverse problems and constrained optimization. I study how discretization affects stability and convergence, and how regularization can reduce the impact of measurement errors on reconstructions.
 \end{cventry}
-\vspace{6pt}
+\vspace{8pt}
 
 \begin{cventry}{Doctoral Researcher}{Aug 2021 -- Jul 2025}{The Chinese University of Hong Kong}{Hong Kong}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Developed novel variational inversion schemes using adaptive primal-dual hybrid gradient methods, mitigating ill-posedness and nonlinearity in EIT reconstructions
-    \item Combined deep neural networks with physics-based models for EIT reconstruction from noisy and incomplete measurements
-    \item Devised data-driven approaches for learning multi-parameter total variation-like regularizers via convex optimization
-    \item Conducted numerical experiments on synthetic and experimental data, demonstrating robustness to high noise levels and partial measurements
-\end{itemize}
+I developed adaptive primal-dual algorithms and learned regularizers for electrical impedance tomography (EIT). I combined physical models with neural networks to reconstruct conductivity from partial boundary measurements and tested the methods on simulated and experimental data.
 \end{cventry}
-\vspace{6pt}
+\vspace{8pt}
 
 \begin{cventry}{Visiting Researcher}{Oct 2023 -- Jun 2024}{University of Graz}{Graz, Austria}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Developed primal-dual algorithms that use learned regularizers for EIT reconstruction
-    \item Implemented GPU-accelerated TensorFlow models for real-time imaging
-    \item Collaborated with Professor Kristian Bredies on algorithm development for EIT
-\end{itemize}
+Working with Professor Kristian Bredies, I developed primal-dual algorithms with learned regularizers for EIT and implemented GPU-accelerated models in TensorFlow.
 \end{cventry}
-\vspace{6pt}
+\vspace{8pt}
 
-\begin{cventry}{Research Assistant}{Jun 2018 -- Apr 2019}{Kano University of Science and Technology}{Kano, Nigeria}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Collaborated on numerical solutions for differential and integral equations
-    \item Conducted numerical experiments using MATLAB and Maple
-\end{itemize}
+\begin{cventry}{Research Assistant}{Jun 2018 -- Apr 2019}{Kano University of Science and Technology}{Wudil, Nigeria}
+I developed collocation and block methods for boundary value problems using MATLAB and Maple.
 \end{cventry}
 
-%----------------------------------------------------------------------
+\section{Education}
+
+\begin{cventry}{PhD in Mathematics}{Aug 2021 -- Jul 2025}{The Chinese University of Hong Kong}{Hong Kong}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.4em}}X@{}}
+\textit{Dissertation} & Novel regularization and deep learning approaches for electrical impedance tomography problems with partial measurement data \\[2pt]
+\textit{Advisor} & \href{https://www.math.cuhk.edu.hk/~zou/}{Professor Jun Zou}
+\end{tabularx}
+\end{cventry}
+\vspace{8pt}
+
+\begin{cventry}{BTech in Mathematics (First Class Honours)}{Oct 2012 -- Nov 2017}{Federal University of Technology, Minna}{Nigeria}
+\end{cventry}
+
+\section{Fellowships, Scholarships and Awards}
+
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.4em}}X@{}}
+Oct 2023 -- Jun 2024 & \textbf{Ernst Mach Grant}, OeAD, Austria, for research at the University of Graz. \\[4pt]
+Aug 2021 -- Jul 2024 & \textbf{Hong Kong PhD Fellowship Scheme}, Research Grants Council, Hong Kong. \\[4pt]
+Aug 2021 -- Jul 2025 & \textbf{Vice-Chancellor's Scholarship}, The Chinese University of Hong Kong. \\[4pt]
+2014 -- 2017 & \textbf{MTN Foundation Scholarship} for academic excellence, Nigeria. \\[6pt]
+2017 & \textbf{Sir Peter Ojongbede's Prize}, Best Graduating Student in Mathematics, Federal University of Technology, Minna. \\[6pt]
+2017 & \textbf{Medal}, National Mathematics Competition for University Students, National Mathematical Centre, Abuja, Nigeria.
+\end{tabularx}
+
+\newpage
 \section{Selected Publications}
-%----------------------------------------------------------------------
 
-\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+\begin{enumerate}[leftmargin=1.5em, itemsep=6pt, topsep=2pt]
     \publication{He J. and \textbf{Tiamiyu A.T.}}
         {Robust implicit surface reconstruction from complex point clouds and shape transformation via a modified Allen--Cahn equation}
         {Engineering Analysis with Boundary Elements, Vol.~194, Article 107199}
@@ -180,96 +154,90 @@ Partial differential equations
 \end{enumerate}
 
 \vspace{4pt}
-\noindent\textit{Full publication list: \href{https://scholar.google.com/citations?user=oZ3egAIAAAAJ\&hl=en}{Google Scholar} $\vert$ \href{https://www.researchgate.net/profile/Abdgafar-Tiamiyu}{ResearchGate}}
+\noindent\textit{Full publication list on \href{https://scholar.google.com/citations?user=oZ3egAIAAAAJ\&hl=en}{Google Scholar} $\vert$ \href{https://www.researchgate.net/profile/Abdgafar-Tiamiyu}{ResearchGate}}
 
-%----------------------------------------------------------------------
-\section{Awards and Grants}
-%----------------------------------------------------------------------
+\section{Open Research Software}
 
-\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-    \item \textbf{Ernst Mach Grant}, OeAD Austria (Oct 2023 -- Jun 2024)\\
-    Research fellowship for visiting researcher position at University of Graz
-    
-    \item \textbf{Hong Kong PhD Fellowship Scheme}, Research Grants Council (Aug 2021 -- Jul 2024)\\
-    Prestigious competitive fellowship awarded to top PhD applicants in Hong Kong
-    
-    \item \textbf{Vice-Chancellor's Scholarship}, The Chinese University of Hong Kong (Aug 2021 -- Jul 2025)\\
-    Merit-based scholarship for outstanding doctoral students
-    
-    \item \textbf{MTN Foundation Scholarship}, Nigeria (2014 -- 2017)\\
-    National scholarship for academic excellence in science and technology
-    
-    \item \textbf{Sir Peter Ojongbede's Prize}, Federal University of Technology, Minna (2017)\\
-    Best graduating student in the Department of Mathematics, 2016/2017 academic session
-    
-    \item \textbf{Medal Award}, National Mathematics Competition for University Students (NAMCUS), 2017\\
-    Awarded by the National Mathematical Centre, Abuja, Nigeria
-\end{itemize}
+I released five open-source toolkits in 2026. Each project name links to its record on Zenodo.
+\begin{description}[style=multiline, leftmargin=5.7em, labelwidth=4.8em, itemsep=6pt, topsep=6pt]
+    \software{eitkit}{21037312}{Reconstructs conductivity from electrical boundary measurements using Tikhonov or total variation regularization and adjoint-based Jacobians.}
+    \software{medimg}{21321199}{Uses compressed sensing to reconstruct images from undersampled MRI data and sparse-view CT projections.}
+    \software{imrestore}{23363421}{Implements adaptive gradient, quasi-Newton and primal-dual algorithms for image denoising and deblurring with total variation regularization.}
+    \software{ertkit}{23385097}{Estimates subsurface resistivity from vertical electrical sounding data for groundwater exploration and reports uncertainty and depth of investigation.}
+    \software{FWIKit}{25182105}{Compares classical full-waveform inversion, neural networks and hybrid methods for recovering subsurface wave speeds from seismic recordings.}
+\end{description}
 
-%----------------------------------------------------------------------
+\section{Technical Skills}
+
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.4em}}X@{}}
+\textbf{Numerical methods} & Finite elements, finite differences, time integration, iterative solvers \\[4pt]
+\textbf{Optimization} & Gradient, quasi-Newton and primal-dual methods \\[4pt]
+\textbf{Programming} & Python, MATLAB, C++ \\[4pt]
+\textbf{Scientific computing} & NumPy, SciPy, pandas, Maple \\[4pt]
+\textbf{Image processing} & OpenCV, scikit-image \\[4pt]
+\textbf{Deep learning} & PyTorch, TensorFlow \\[4pt]
+\textbf{Research tools} & Git (version control), \LaTeX{} (scientific typesetting)
+\end{tabularx}
+
+\newpage
 \section{Teaching Experience}
-%----------------------------------------------------------------------
 
 \begin{cventry}{Teaching Assistant}{Aug 2021 -- Jul 2025}{The Chinese University of Hong Kong}{Hong Kong}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Calculus for Engineers (Fall 2022, 2023): Led weekly tutorials for 50+ students
-    \item Games and Strategic Thinking (Fall 2024): Tutorial instruction and exam design
-    \item Designed assignments incorporating real-world applications
+I designed assignments that connected mathematical concepts from lectures to practical problems.
+\begin{itemize}[leftmargin=1.4em, topsep=4pt, itemsep=3pt]
+    \item \textbf{Calculus for Engineers} (Fall 2022 and 2023). I led weekly tutorials for more than 50 engineering students, helping them identify which calculus techniques applied to a problem and why.
+    \item \textbf{Games and Strategic Thinking} (Fall 2024). I led tutorials on applied game theory and helped design examinations.
 \end{itemize}
 \end{cventry}
-\vspace{6pt}
+\vspace{8pt}
 
 \begin{cventry}{Mathematics Tutor}{May 2019 -- Dec 2020}{KUST Staff School}{Kano, Nigeria}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Taught mathematics to 100+ high school students
-    \item 85\% of students advanced to higher-level tracks
-\end{itemize}
+I taught mathematics to more than 100 secondary school students, 85\% of whom progressed to advanced mathematics classes.
 \end{cventry}
 
-%----------------------------------------------------------------------
-\section{Technical Skills}
-%----------------------------------------------------------------------
+\section{Selected Talks}
 
-\begin{tabular}{@{}ll@{}}
-\textbf{Programming:} & Python, MATLAB, C++, Git, VS Code \\
-\textbf{Deep Learning:} & PyTorch, TensorFlow \\
-\textbf{Scientific Computing:} & NumPy, SciPy, Pandas, OpenCV, scikit-image \\
-\textbf{Other:} & \LaTeX, data analysis, academic writing, project management
-\end{tabular}
+\textbf{Harnessing AI for Innovative and Ethical Use in Academia}\hfill Aug 2025\\
+Guest speaker, ANSHK Research Forum 2025.\par
+\vspace{8pt}
+\textbf{Harnessing AI for Innovative Teaching and Ethical Research in Academia}\hfill Jul 2025\\
+Speaker, Academic Discourse with MLA, Nigeria.
 
-%----------------------------------------------------------------------
-\section{Professional Service}
-%----------------------------------------------------------------------
+\section{Academic Leadership and Service}
 
-\textbf{Memberships:}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Society for Industrial and Applied Mathematics (SIAM), 2021 -- Present
-    \item Inverse Problems International Association (IPIA), 2022 -- Present
-\end{itemize}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.4em}}X@{}}
+2024 -- 2025 & \textbf{Vice President}, SIAM Student Chapter, The Chinese University of Hong Kong (CUHK). \\[5pt]
+2023 -- 2024 & \textbf{Secretary}, SIAM Student Chapter, CUHK. \\[5pt]
+Jul 2025 & \textbf{Co-organizer}, Student Chapter Minisymposium at the Third HKSIAM Biennial Conference, CUHK. Participants included at least 30 researchers from 10 institutions. \\[5pt]
+2024 & \textbf{Co-organizer}, SIAM Student Chapter Workshop, CUHK.
+\end{tabularx}
 
-\noindent\textbf{Leadership:}
-\begin{itemize}[nosep, leftmargin=1.5em]
-    \item Vice President, SIAM Student Chapter, CUHK (2024 -- 2025)
-    \item Co-organizer, Minisymposium at HK-SIAM Conference (2025): 30+ researchers from 10 institutions
-    \item Secretary, SIAM Student Chapter, CUHK (2023 -- 2024)
-    \item Co-organizer, SIAM Student Chapter Workshop, CUHK (2024)
-\end{itemize}
+\section{Selected Conference and Workshop Attendance}
 
-%----------------------------------------------------------------------
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.4em}}X@{}}
+7--11 Jul 2025 & \href{https://www.hksiam.org.hk/post/the-third-hksiam-biennial-conference-2025}{Third HKSIAM Biennial Conference}, CUHK. \\[6pt]
+25--26 Mar 2023 & \href{https://easipia.github.io/website/indexccb7.html}{Sixth Young Scholar Symposium}, East Asia Section of the Inverse Problems International Association, CUHK. \\[6pt]
+29 Nov 2022 & \href{https://ias.hkust.edu.hk/events/hong-kong-workshop-on-inverse-problems-and-imaging}{Hong Kong Workshop on Inverse Problems and Imaging}, Jockey Club Institute for Advanced Study, Hong Kong University of Science and Technology.
+\end{tabularx}
+
+\section{Professional Memberships}
+
+Society for Industrial and Applied Mathematics (SIAM) \hfill 2021 -- Present\\[3pt]
+Inverse Problems International Association (IPIA) \hfill 2022 -- Present
+
 \section{References}
-%----------------------------------------------------------------------
 
-\noindent\begin{tabular}{@{}p{0.315\textwidth}p{0.315\textwidth}p{0.315\textwidth}@{}}
+\noindent\begin{tabular}{@{}p{0.31\textwidth}p{0.31\textwidth}p{0.31\textwidth}@{}}
 \raggedright\textbf{Professor Jun Zou}\newline
-Fellow of SIAM and AMS\newline
-Chairman, Choh-Ming Li Professor\newline
-Department of Mathematics, CUHK\newline
+Department of Mathematics\newline
+The Chinese University of\newline
+Hong Kong\newline
 \href{mailto:zou@math.cuhk.edu.hk}{zou@math.cuhk.edu.hk}
 &
 \raggedright\textbf{Professor Bangti Jin}\newline
-Global STEM Scholar\newline
 Department of Mathematics\newline
-The Chinese University of Hong Kong\newline
+The Chinese University of\newline
+Hong Kong\newline
 \href{mailto:b.jin@cuhk.edu.hk}{b.jin@cuhk.edu.hk}
 &
 \raggedright\textbf{Professor Kristian Bredies}\newline

@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { checkSite } from './check-site.mjs';
+import { checkSite, cvMatchesSource } from './check-site.mjs';
 
 function page(body, route = '/') {
     return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -129,6 +129,24 @@ test('rejects malformed feeds, dead feed-entry targets and incomplete PDFs', asy
 test('rejects accidentally published private planning files', async t => {
     const directory = await fixture(t, { 'index.html': page('<p>Home</p>'), '_planning/draft.md': 'Private draft' });
     assert.ok((await checkSite(directory)).errors.some(error => error.includes('must not be published: _planning')));
+});
+
+test('the built CV must identify the exact LaTeX source', () => {
+    const metadata = 'Title: CV\nCVSourceFingerprint: 900150983CD24FB0D6963F7D28E17F72\n';
+    assert.ok(cvMatchesSource(metadata, Buffer.from('abc')));
+    assert.ok(!cvMatchesSource(metadata, Buffer.from('abc\n')));
+    assert.ok(!cvMatchesSource('Title: CV\n', Buffer.from('abc')));
+    assert.ok(!cvMatchesSource(metadata.replace('CVSourceFingerprint', 'Title'), Buffer.from('abc')));
+});
+
+test('rejects LaTeX sources and build artifacts alongside the public CV', async t => {
+    const files = ['CV.tex', 'CV.log', 'CV.out', 'CV.synctex.gz', 'CV.aux', 'CV.fdb_latexmk', 'CV.fls'];
+    const directory = await fixture(t, {
+        'index.html': page('<p>Home</p>'),
+        ...Object.fromEntries(files.map(file => [file, 'local file']))
+    });
+    const { errors } = await checkSite(directory);
+    for (const file of files) assert.ok(errors.some(error => error.endsWith('must not be published: ' + file)));
 });
 
 test('blog search includes the names displayed on the topic filters', async t => {

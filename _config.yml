@@ -11,7 +11,7 @@ author:
   position: "Postdoctoral Researcher"
   location: "Changchun, Jilin, China"
   department: "School of Mathematics"
-  bio: "Postdoctoral researcher working on inverse problems, regularization theory, and scientific machine learning, with applications in medical imaging and scientific computing."
+  bio: "Computational and applied mathematician with interests in inverse problems, regularization theory, numerical analysis, mathematical optimization and scientific machine learning."
 
 # Google Analytics
 google_analytics: "G-QYTDPVFH7B"
@@ -78,6 +78,8 @@ academic:
     - "scientific machine learning"
     - "electrical impedance tomography"
     - "numerical analysis"
+    - "mathematical optimization"
+    - "numerical methods for differential equations"
     - "regularization"
     - "physics-informed neural networks"
 
@@ -105,6 +107,9 @@ exclude:
   # Retain inactive service content in Git, without publishing the offers or booking form.
   - services/
   - CV.tex
+  - CV.log
+  - CV.out
+  - CV.synctex.gz
   - Gemfile
   - Gemfile.lock
   - node_modules

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import axe from 'axe-core';
 import { HtmlValidate } from 'html-validate';
@@ -33,6 +34,12 @@ async function htmlFiles(directory) {
     return files.sort();
 }
 
+// Match the source identifier embedded by pdfTeX, including for local previews.
+export function cvMatchesSource(metadata, source) {
+    const embedded = /^CVSourceFingerprint:[ \t]*([a-f0-9]{32})[ \t]*$/im.exec(metadata);
+    return embedded?.[1].toLowerCase() === createHash('md5').update(source).digest('hex');
+}
+
 export async function checkSite(directory) {
     const root = path.resolve(directory);
     const errors = [];
@@ -49,7 +56,11 @@ export async function checkSite(directory) {
     const checkedFeeds = new Set();
     const checkedPdfs = new Set();
     if (new URL(siteUrl).protocol !== 'https:') errors.push('Homepage canonical URL must use HTTPS');
-    for (const privatePath of ['_planning', '_tools', 'node_modules', '.git', '.env', 'package.json', 'package-lock.json', 'CV.tex']) {
+    const privatePaths = [
+        '_planning', '_tools', 'node_modules', '.git', '.env', 'package.json', 'package-lock.json',
+        'CV.tex', 'CV.log', 'CV.out', 'CV.synctex.gz', 'CV.aux', 'CV.fdb_latexmk', 'CV.fls'
+    ];
+    for (const privatePath of privatePaths) {
         try {
             await fs.access(path.join(root, privatePath));
             errors.push(`Private/development file must not be published: ${privatePath}`);
@@ -159,8 +170,14 @@ export async function checkSite(directory) {
                         checkedPdfs.add(target);
                         const bytes = await fs.readFile(target);
                         if (bytes.subarray(0, 5).toString() !== '%PDF-' || !bytes.subarray(-1024).toString('latin1').trimEnd().endsWith('%%EOF')) throw new Error('invalid or incomplete PDF');
-                        const validation = spawnSync('pdfinfo', [target], { encoding: 'utf8' });
+                        const validation = spawnSync('pdfinfo', ['-custom', target], { encoding: 'utf8' });
                         if (validation.error || validation.status !== 0) throw new Error('PDF validation failed (pdfinfo is required)');
+                        if (target === path.join(root, 'CV.pdf')) {
+                            const source = await fs.readFile(new URL('../CV.tex', import.meta.url));
+                            if (!cvMatchesSource(validation.stdout, source)) {
+                                throw new Error('CV.pdf does not match CV.tex. Recompile the CV and rebuild the site.');
+                            }
+                        }
                     }
                     if (url.hash && pages.has(target)) {
                         const fragment = decodeURIComponent(url.hash.slice(1).split(':~:text=')[0]);

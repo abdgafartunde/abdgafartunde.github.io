@@ -3,7 +3,7 @@ layout: page
 title: ""
 description: ""
 seo_title: "Abd'gafar Tunde Tiamiyu | Computational and Applied Mathematics"
-seo_description: "Personal website of A.T. Tiamiyu. Research, publications, and writing on inverse problems and scientific computing."
+seo_description: "A.T. Tiamiyu’s research and software in inverse problems, regularization, numerical analysis, mathematical optimization and scientific machine learning."
 ---
 
 <div class="homepage-editorial">
@@ -12,12 +12,14 @@ seo_description: "Personal website of A.T. Tiamiyu. Research, publications, and 
       <img src="{{ '/assets/images/profile_pic.jpeg' | relative_url }}" alt="Portrait of Abd'gafar Tunde Tiamiyu" class="home-portrait" width="995" height="1280" fetchpriority="high">
     </div>
 
-    <div class="home-hero-copy">
-      <p class="home-eyebrow">Computational and applied mathematician</p>
-      <h1 id="profile-heading">Abd'gafar Tunde <span>TIAMIYU</span></h1>
-      <p class="home-lede">I develop mathematical and computational methods for recovering hidden structure from incomplete and noisy measurements.</p>
-      <p class="home-summary" id="focus-heading">My work combines regularization, numerical analysis and scientific machine learning, with applications in medical and subsurface imaging.</p>
+    <div class="home-identity">
+      <h1 id="profile-heading">Abd'gafar Tunde Tiamiyu</h1>
       <p class="home-position">Postdoctoral Researcher, School of Mathematics<br><a href="https://www.jlu.edu.cn/" target="_blank" rel="noopener">Jilin University</a>, Changchun, China</p>
+    </div>
+
+    <div class="home-hero-copy">
+      <p class="home-lede" id="focus-heading">I am a computational and applied mathematician working on inverse problems, regularization theory, numerical analysis, mathematical optimization and scientific machine learning.</p>
+      <p class="home-summary">I develop and analyse numerical methods for simulating physical systems and recovering unknown quantities from measurements, with applications in imaging, fluid dynamics and geophysics.</p>
 
       <div class="home-actions">
         <a class="home-primary-action" href="{{ '/research/' | relative_url }}">View research <span aria-hidden="true">→</span></a>

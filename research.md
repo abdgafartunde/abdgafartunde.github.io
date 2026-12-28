@@ -7,15 +7,15 @@ redirect_from:
   - /services/students/
   - /services/organizations/
   - /services/book-a-call/
-eyebrow: "Research programme"
-description: "Computational and applied mathematics for inverse problems, imaging, and scientific machine learning."
-seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical impedance tomography, regularization theory, and scientific machine learning. Publications and presentations."
+eyebrow: "Computational and applied mathematics"
+description: "I develop and analyse numerical methods for partial differential equations, inverse problems and optimization."
+seo_description: "Research by A.T. Tiamiyu on inverse problems, regularization, numerical analysis, mathematical optimization and scientific machine learning."
 ---
 
 <div class="research-editorial">
   <nav class="research-page-nav" aria-label="Research page sections">
     <span>On this page</span>
-    <a href="#programme">Programme</a>
+    <a href="#programme">Research areas</a>
     <a href="#publications">Publications</a>
     <a href="#projects">Software</a>
     <a href="#talks">Talks and events</a>
@@ -23,12 +23,11 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
   </nav>
 
   <section class="editorial-section" id="programme" aria-labelledby="programme-heading">
-    <div class="editorial-label"><p>Programme</p></div>
+    <div class="editorial-label"><p>Overview</p></div>
     <div class="editorial-content">
-      <h2 id="programme-heading">Recovering information that cannot be measured directly</h2>
+      <h2 id="programme-heading">Research areas</h2>
       <div class="research-introduction">
-        <p>I work on inverse problems: mathematical problems where indirect measurements are used to reconstruct the quantity that produced them. These problems arise in medical imaging, non-destructive testing, and geophysics. They are usually ill-posed, so small measurement errors can produce large reconstruction errors without suitable regularization.</p>
-        <p>My approach combines variational methods and regularization theory with numerical optimization and scientific machine learning. My doctoral work developed inversion frameworks for electrical impedance tomography with partial boundary data. My current research extends these ideas to linear and nonlinear inverse problems in medical and subsurface imaging.</p>
+        <p>How accurately can a computer simulate a physical process? When we have measurements of that process, what can we infer about its causes? These questions connect my work on numerical simulation and inverse problems.</p>
       </div>
 
       <div class="research-theme-list">
@@ -36,51 +35,31 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           <span class="research-theme-number" aria-hidden="true">01</span>
           <div>
             <h3>Inverse problems and regularization</h3>
-            <p>Variational inversion frameworks, adaptive primal-dual algorithms, and parameter identification for ill-posed and nonlinear problems.</p>
-            <details class="research-theme-details">
-              <summary>Applications and relevance</summary>
-              <p><strong>Applications:</strong> Seismic exploration, anomaly detection in medical imaging, non-destructive testing, and parameter recovery in fluid and heat-flow models.</p>
-              <p><strong>Industry connection:</strong> The same mathematical structure appears in velocity-model building, medical image reconstruction, and engineering model calibration.</p>
-            </details>
+            <p>I study how to recover physical properties from noisy or incomplete measurements. In my doctoral work on electrical impedance tomography, I used regularization to reconstruct conductivity from partial boundary data. The <a href="#eitkit">eitkit software</a> illustrates how the choice of regularization affects the reconstruction.</p>
           </div>
         </article>
 
         <article>
           <span class="research-theme-number" aria-hidden="true">02</span>
           <div>
-            <h3>Computational imaging and tomography</h3>
-            <p>Reconstruction methods for linear modalities such as CT and MRI, and nonlinear modalities such as EIT, ultrasound tomography, and full waveform inversion.</p>
-            <details class="research-theme-details">
-              <summary>Applications and relevance</summary>
-              <p><strong>Applications:</strong> EIT lung monitoring, sparse-view CT, undersampled MRI, ultrasound tomography, and subsurface velocity recovery.</p>
-              <p><strong>Industry connection:</strong> These reconstruction methods form the computational basis of medical imaging systems and seismic processing workflows.</p>
-            </details>
+            <h3>Numerical analysis and scientific computing</h3>
+            <p>I study how the choice of spatial mesh and time step affects the accuracy and stability of numerical solutions to differential equations. An example is my work on <a href="#porous-media">fluid flow through porous media</a>, which combines finite elements with time integration.</p>
           </div>
         </article>
 
         <article>
           <span class="research-theme-number" aria-hidden="true">03</span>
           <div>
-            <h3>Scientific machine learning</h3>
-            <p>Physics-informed neural networks, learned regularizers, and GPU-accelerated methods for inverse problems and differential equations.</p>
-            <details class="research-theme-details">
-              <summary>Applications and relevance</summary>
-              <p><strong>Applications:</strong> Accelerating PDE-constrained simulation, learning reconstruction priors from data, and reducing the cost of iterative inversion.</p>
-              <p><strong>Industry connection:</strong> Physics-informed methods and neural operators are studied for computational fluid dynamics, seismic processing, and digital-twin models.</p>
-            </details>
+            <h3>Mathematical optimization</h3>
+            <p>I develop iterative methods for constrained optimization and nonlinear equations. I am interested in when these methods converge and how much computation each step requires. My work on <a href="#spectral-gradient">spectral conjugate gradient methods</a> includes applications to image restoration.</p>
           </div>
         </article>
 
         <article>
           <span class="research-theme-number" aria-hidden="true">04</span>
           <div>
-            <h3>Numerical methods</h3>
-            <p>Finite element methods, iterative solvers, collocation methods, and constrained optimization for differential equations and large-scale computation.</p>
-            <details class="research-theme-details">
-              <summary>Applications and relevance</summary>
-              <p><strong>Applications:</strong> Forward simulation in imaging, fluid dynamics, heat transfer, and the numerical models required for inversion.</p>
-              <p><strong>Industry connection:</strong> Finite element solvers and iterative linear algebra underpin reservoir simulation, structural analysis, and climate models.</p>
-            </details>
+            <h3>Scientific machine learning</h3>
+            <p>I study how to combine neural networks with mathematical models and numerical solvers. Examples include <a href="#delay-equations">physics-informed neural networks for delay differential equations</a> and the comparison of classical, learned and hybrid methods for seismic inversion in <a href="{{ '/research/seismic-inversion-ml/' | relative_url }}">FWIKit</a>.</p>
           </div>
         </article>
       </div>
@@ -106,7 +85,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           </div>
         </article>
 
-        <article class="research-publication">
+        <article id="spectral-gradient" class="research-publication">
           <time datetime="2026">2026</time>
           <div>
             <h3>A new spectral conjugate gradient method for convex constrained monotone nonlinear equations with application to image restoration</h3>
@@ -128,7 +107,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           </div>
         </article>
 
-        <article class="research-publication">
+        <article id="delay-equations" class="research-publication">
           <time datetime="2025">2025</time>
           <div>
             <h3>Physics-informed neural networks in iterative form of nonlinear equations for numerical algorithms and simulations of delay differential equations</h3>
@@ -139,7 +118,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
           </div>
         </article>
 
-        <article class="research-publication">
+        <article id="porous-media" class="research-publication">
           <time datetime="2024">2024</time>
           <div>
             <h3>Numerical simulation of time-dependent non-Newtonian compressible fluid flow in porous media: finite element method and time integration approach</h3>
@@ -161,7 +140,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
       <p class="research-section-intro">Implementations and computational experiments connected to my research programme. Development history and current releases are available on <a href="https://github.com/abdgafartunde" target="_blank" rel="noopener">GitHub</a>.</p>
 
       <div class="research-project-list">
-        <article>
+        <article id="eitkit">
           <p class="research-project-meta">Reconstruction toolkit · Active</p>
           <h3><a href="https://github.com/abdgafartunde/eit-reconstruction-toolkit" target="_blank" rel="noopener">eitkit: EIT Reconstruction Toolkit</a></h3>
           <p>Forward simulation, adjoint-based Jacobians, and classical reconstruction for two-dimensional Electrical Impedance Tomography, including Tikhonov regularization with L-curve parameter selection, and total variation (ADMM).</p>
@@ -191,7 +170,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
         <article>
           <p class="research-project-meta">Geophysical inversion · Active</p>
           <h3><a href="https://github.com/abdgafartunde/ertkit" target="_blank" rel="noopener">ertkit: Resistivity Imaging for Groundwater</a></h3>
-          <p>Vertical electrical sounding inversion for groundwater exploration, with depth-of-investigation and uncertainty estimates for every model and a verification report with every release; 2.5-D electrical resistivity tomography follows in later releases.</p>
+          <p>Inverts vertical electrical sounding data for groundwater exploration and reports the depth of investigation and uncertainty for each model.</p>
           <div class="research-project-links">
             <a href="https://github.com/abdgafartunde/ertkit" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://abdgafartunde.github.io/ertkit/" target="_blank" rel="noopener">Documentation <span aria-hidden="true">↗</span></a>
@@ -254,8 +233,7 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, electrical imped
     <div class="editorial-label"><p>Collaborate</p></div>
     <div class="editorial-content">
       <h2 id="collaborate-heading">Research and technical collaboration</h2>
-      <p>I welcome research collaborations with academic groups, industry teams, and public institutions working on inverse problems, scientific machine learning, computational imaging, or PDE-constrained models.</p>
-      <p>If your problem involves indirect measurements, large-scale simulation, data-sparse inversion, or the integration of physical models with data, I would be glad to discuss the mathematical and computational requirements.</p>
+      <p>I welcome collaborations on inverse problems, numerical analysis, mathematical optimization and scientific machine learning. If you have a model, measurement problem or numerical method you would like to discuss, please get in touch.</p>
       <div class="research-contact-links">
         <a href="mailto:abdgafartunde@yahoo.com">abdgafartunde@yahoo.com <span aria-hidden="true">→</span></a>
         <a href="mailto:tiamiyuabdgafar@jlu.edu.cn">tiamiyuabdgafar@jlu.edu.cn</a>
