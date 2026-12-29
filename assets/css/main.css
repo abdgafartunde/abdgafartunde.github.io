@@ -4835,16 +4835,6 @@ main [id] {
     background: var(--teal);
 }
 
-.experience-awards article {
-    padding-inline: 1rem;
-    border-left: 2px solid transparent;
-}
-
-.experience-awards .research-funding {
-    background: color-mix(in srgb, var(--warm-pale) 50%, transparent);
-    border-left: 2px solid var(--teal);
-}
-
 .experience-records {
     border-top: 1px solid var(--border);
 }
@@ -5004,8 +4994,18 @@ main [id] {
     display: grid;
     grid-template-columns: 145px minmax(0, 1fr);
     gap: 1.75rem;
-    padding: 1.25rem 0;
+    padding-block: 1.25rem;
     border-bottom: 1px solid var(--border);
+}
+
+.experience-awards article {
+    padding-inline: 1rem;
+    border-inline-start: 2px solid transparent;
+}
+
+.experience-awards .research-funding {
+    background: color-mix(in srgb, var(--warm-pale) 50%, transparent);
+    border-inline-start-color: color-mix(in srgb, var(--teal) 65%, var(--border));
 }
 
 .experience-awards time,
