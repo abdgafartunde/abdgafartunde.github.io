@@ -224,6 +224,14 @@ export async function checkSite(directory) {
             for (const current of document.querySelectorAll('nav[aria-label="Primary navigation"] a[aria-current="page"]')) {
                 if (current.href !== expectedUrl) errors.push(`${prefix}: aria-current="page" points to a different page`);
             }
+            for (const paper of document.querySelectorAll('.research-publication')) {
+                const href = paper.querySelector('h3 a')?.href;
+                const bib = paper.querySelector('.citation code')?.textContent || '';
+                const doi = /^\s*doi\s*=\s*\{(10\.\d+\/[^{}\s]+)\}/im.exec(bib)?.[1];
+                if (!doi || href !== 'https://doi.org/' + doi) {
+                    errors.push(`${prefix}: publication link and BibTeX DOI must match (${href || 'missing link'})`);
+                }
+            }
             for (const entry of document.querySelectorAll('[data-blog-entry]')) {
                 for (const topic of entry.dataset.topics.split(/\s+/).filter(Boolean)) {
                     const button = [...document.querySelectorAll('[data-topic]')].find(button => button.dataset.topic === topic);

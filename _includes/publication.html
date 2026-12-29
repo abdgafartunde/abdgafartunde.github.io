@@ -1,0 +1,25 @@
+<article{% if paper.anchor %} id="{{ paper.anchor }}"{% endif %} class="research-publication">
+  <time datetime="{{ paper.year }}">{{ paper.year }}</time>
+  <div>
+    <h3><a href="https://doi.org/{{ paper.doi }}" target="_blank" rel="noopener">{{ paper.title | escape }} <span aria-hidden="true">↗</span></a></h3>
+    <p class="research-authors">{% for author in paper.authors %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{% if author contains 'Tiamiyu,' %}<strong>{% endif %}{{ author | replace: ', ', ' ' | escape }}{% if author contains 'Tiamiyu,' %}</strong>{% endif %}{% endfor %}</p>
+    <p class="research-venue"><em>{{ paper.journal | escape }}</em>, Vol. {{ paper.volume }}{% if paper.number %}, No. {{ paper.number }}{% endif %}{% if paper.part %}, Part {{ paper.part }}{% endif %}{% if paper.pages %}, pp. {{ paper.pages | replace: '--', '–' }}{% else %}, Article {{ paper.article }}{% endif %}{% if paper.issue %} ({{ paper.issue }}){% endif %}</p>
+    <p class="research-annotation">{{ paper.annotation | escape }}</p>
+    <details class="citation">
+      <summary>Cite <span class="visually-hidden">{{ paper.title | escape }}</span> (BibTeX)</summary>
+      <button type="button" hidden>Copy BibTeX</button>
+      <span role="status"></span>
+      <pre><code>@article{ {{- paper.key -}},
+  author = { {{- paper.authors | join: ' and ' | escape -}} },
+  title = { { {{- paper.title | replace: '–', '--' | escape -}} } },
+  journal = { {{- paper.journal | escape -}} },
+  year = { {{- paper.year -}} },
+  volume = { {{- paper.volume -}} },{% if paper.number %}
+  number = { {{- paper.number -}} },{% endif %}{% if paper.part %}
+  note = {Part {{ paper.part }}},{% endif %}
+  pages = { {{- paper.pages | default: paper.article -}} },
+  doi = { {{- paper.doi -}} }
+}</code></pre>
+    </details>
+  </div>
+</article>

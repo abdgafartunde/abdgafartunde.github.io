@@ -29,7 +29,7 @@ function wrap(context, text, maxWidth) {
 export function renderCard({ title, topic = 'Notes and essays', date, author, hostname }) {
     const canvas = createCanvas(width, height);
     const context = canvas.getContext('2d');
-    context.fillStyle = '#f7f4ec';
+    context.fillStyle = '#faf9f5';
     context.fillRect(0, 0, width, height);
     context.fillStyle = '#306b99';
     context.fillRect(0, 0, 12, height);
@@ -50,7 +50,7 @@ export function renderCard({ title, topic = 'Notes and essays', date, author, ho
     context.lineTo(width - 72, 118);
     context.stroke();
 
-    context.fillStyle = '#a15a3a';
+    context.fillStyle = '#176c67';
     context.font = `600 21px "${font}"`;
     context.fillText(topic.toUpperCase(), 72, 151, width - 144);
 

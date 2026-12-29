@@ -59,8 +59,56 @@
     updateThemeToggle();
     themeToggle.hidden = false;
 
+    document.querySelectorAll('.citation').forEach(function (details) {
+        var button = details.querySelector('button');
+        var status = details.querySelector('[role="status"]');
+        var code = details.querySelector('code');
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        button.hidden = false;
+        button.addEventListener('click', async function () {
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                status.textContent = 'Copied';
+            } catch (error) {
+                var range = document.createRange();
+                range.selectNodeContents(code);
+                var selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                status.textContent = 'Text selected. Use your device’s Copy command.';
+            }
+        });
+        details.addEventListener('toggle', function () { status.textContent = ''; });
+    });
+
+    var progress = document.querySelector('.reading-progress');
+    var longRead = document.querySelector('[data-long-read] .post-content');
+    if (longRead && progress) {
+        var updateProgress = function () {
+            var bounds = longRead.getBoundingClientRect();
+            var distance = bounds.height - window.innerHeight;
+            progress.hidden = distance <= 0;
+            var fraction = Math.min(1, Math.max(0, -bounds.top / Math.max(1, distance)));
+            progress.style.transform = 'scaleX(' + fraction + ')';
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        if (window.ResizeObserver) new ResizeObserver(updateProgress).observe(longRead);
+        updateProgress();
+    }
+
     var blogControls = document.getElementById('blogControls');
     if (blogControls) {
+        var cover = document.querySelector('.essay-cover');
+        if (cover) {
+            var showCover = function () {
+                if (cover.naturalWidth) cover.hidden = false;
+            };
+            cover.addEventListener('load', showCover);
+            showCover();
+        }
+        var feature = document.getElementById('writing');
+        var featureLink = document.querySelector('.blog-page-nav a[href="#writing"]');
         var search = document.getElementById('blogSearch');
         var topicButtons = Array.from(blogControls.querySelectorAll('[data-topic]'));
         var entries = Array.from(document.querySelectorAll('[data-blog-entry]'));
@@ -81,8 +129,20 @@
 
         function filterEssays() {
             var terms = normalizeSearch(search.value).trim().split(/\s+/).filter(Boolean);
+            var filtered = activeTopic !== 'all' || terms.length > 0;
+            var searchTop = blogControls.contains(document.activeElement)
+                ? search.getBoundingClientRect().top : null;
+            if (feature && feature.hidden !== filtered) {
+                feature.hidden = filtered;
+                if (featureLink) featureLink.hidden = filtered;
+            }
             var matchingEntries = [];
             entries.forEach(function (entry, index) {
+                // The latest essay already appears above the unfiltered archive.
+                if (!filtered && entry.hasAttribute('data-featured')) {
+                    entry.hidden = true;
+                    return;
+                }
                 var topics = entry.getAttribute('data-topics').split(/\s+/);
                 var matches = (activeTopic === 'all' || topics.indexOf(activeTopic) !== -1) &&
                     terms.every(function (term) { return searchIndex[index].indexOf(term) !== -1; });
@@ -95,11 +155,16 @@
             var count = matchingEntries.length;
             var hasMore = count > visibleLimit;
             resultCount.textContent = hasMore
-                ? 'Showing ' + visibleLimit + ' of ' + count + ' essays'
+                ? 'Showing ' + visibleLimit + ' of ' + count + (filtered ? ' essays' : ' earlier essays')
                 : count + (count === 1 ? ' essay' : ' essays');
             seeMore.hidden = !hasMore;
             noResults.hidden = count !== 0;
 
+            // Wait until both the feature and results have their final height.
+            if (searchTop !== null) {
+                var shift = search.getBoundingClientRect().top - searchTop;
+                if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' });
+            }
             return matchingEntries;
         }
 
@@ -149,8 +214,9 @@
         document.getElementById('blogReset').addEventListener('click', function () {
             search.value = '';
             activeTopic = 'all';
+            search.focus({ preventScroll: true });
             applyFilters();
-            search.focus();
+            search.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         });
         window.addEventListener('popstate', restoreBrowseState);
         restoreBrowseState();

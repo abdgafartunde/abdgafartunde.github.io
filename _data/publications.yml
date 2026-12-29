@@ -1,0 +1,56 @@
+- key: "He2027Surface"
+  title: "Robust implicit surface reconstruction from complex point clouds and shape transformation via a modified Allen–Cahn equation"
+  authors: ["He, J.", "Tiamiyu, A. T."]
+  journal: "Engineering Analysis with Boundary Elements"
+  year: 2027
+  volume: "194"
+  doi: "10.1016/j.enganabound.2026.107199"
+  annotation: "A modified Allen–Cahn formulation for reconstructing implicit surfaces from complex point clouds and transforming shapes."
+  article: "107199"
+  issue: "January 2027 issue"
+
+- key: "Abdullahi2026Spectral"
+  title: "A new spectral conjugate gradient method for convex constrained monotone nonlinear equations with application to image restoration"
+  authors: ["Abdullahi, M.", "Pan, K.", "Halilu, A. S.", "Abubakar, A. B.", "Tiamiyu, A. T.", "Al-Yaari, A."]
+  journal: "Japan Journal of Industrial and Applied Mathematics"
+  year: 2026
+  volume: "43"
+  doi: "10.1007/s13160-026-00778-x"
+  annotation: "A spectral conjugate gradient algorithm for constrained nonlinear equation systems, tested on image deblurring and compressed signal recovery."
+  anchor: "spectral-gradient"
+  number: "2"
+  article: "39"
+
+- key: "Abdullahi2026Accelerated"
+  title: "Accelerated double step-length method for solving monotone nonlinear equations with convex-constraint and application"
+  authors: ["Abdullahi, M.", "Halilu, A. S.", "Saleh, M. A.", "Almaymuni, A. Z.", "Siamakani, S. Y. M.", "Tiamiyu, A. T.", "Ibrahim, S. M."]
+  journal: "AIMS Mathematics"
+  year: 2026
+  volume: "11"
+  doi: "10.3934/math.2026448"
+  annotation: "An accelerated step-length strategy with convergence analysis and numerical tests for signal reconstruction and machine learning problems."
+  number: "4"
+  pages: "10908--10935"
+
+- key: "He2025Delay"
+  title: "Physics-informed neural networks in iterative form of nonlinear equations for numerical algorithms and simulations of delay differential equations"
+  authors: ["He, J.", "Tiamiyu, A. T."]
+  journal: "Physica A: Statistical Mechanics and its Applications"
+  year: 2025
+  volume: "660"
+  doi: "10.1016/j.physa.2025.130368"
+  annotation: "Physics-informed methods for differential equations with time-delay terms, with examples from population dynamics, control, and epidemic modelling."
+  anchor: "delay-equations"
+  article: "130368"
+
+- key: "Ahmad2024Flow"
+  title: "Numerical simulation of time-dependent non-Newtonian compressible fluid flow in porous media: finite element method and time integration approach"
+  authors: ["Ahmad, S.", "Tiamiyu, A. T."]
+  journal: "International Communications in Heat and Mass Transfer"
+  year: 2024
+  volume: "159"
+  doi: "10.1016/j.icheatmasstransfer.2024.107934"
+  annotation: "Finite element simulation of compressible non-Newtonian flow through porous media, with relevance to reservoir simulation and industrial filtration."
+  anchor: "porous-media"
+  article: "107934"
+  part: "A"

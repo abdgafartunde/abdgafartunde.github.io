@@ -149,6 +149,19 @@ test('rejects LaTeX sources and build artifacts alongside the public CV', async 
     for (const file of files) assert.ok(errors.some(error => error.endsWith('must not be published: ' + file)));
 });
 
+test('each publication links to the DOI in its BibTeX entry', async t => {
+    const paper = doi => `<article class="research-publication">
+        <h3><a href="https://doi.org/10.1234/example">Paper</a></h3>
+        <div class="citation"><code>@article{Example,
+          doi = {${doi}}
+        }</code></div></article>`;
+    const directory = await fixture(t, {
+        'index.html': page('<h2>Publications</h2>' + paper('10.1234/example') + paper('10.1234/wrong') + paper(''))
+    });
+    const { errors } = await checkSite(directory);
+    assert.equal(errors.filter(error => error.includes('publication link and BibTeX DOI')).length, 2);
+});
+
 test('blog search includes the names displayed on the topic filters', async t => {
     const directory = await fixture(t, { 'index.html': page('<button type="button" data-topic="academic-life">Academic life</button><article data-blog-entry data-topics="academic-life" data-search="HKPFS">An essay</article>') });
     assert.ok((await checkSite(directory)).errors.some(error => error.includes('blog search does not include topic label academic-life')));

@@ -21,11 +21,15 @@ seo_description: "Blog by A.T. Tiamiyu covering inverse problems, scientific com
 
       {% if site.posts.size > 0 %}
       {% for post in sorted_posts limit:1 %}
+      {% assign cover = post.url | prepend: '/assets/images/social' | append: 'card.png' %}
       <article class="blog-lead">
         <div class="blog-lead-meta">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %B %Y" }}</time>
         </div>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <h3><a href="{{ post.url | relative_url }}">
+          {% unless post.image %}<img class="essay-cover" hidden src="{{ cover | relative_url }}" alt="" width="1200" height="630">{% endunless %}
+          <span>{{ post.title }}</span>
+        </a></h3>
         <p>{{ post.description }}</p>
         <div class="blog-lead-footer">
           <a href="{{ post.url | relative_url }}">Read the essay <span aria-hidden="true">&rarr;</span></a>
@@ -43,7 +47,7 @@ seo_description: "Blog by A.T. Tiamiyu covering inverse problems, scientific com
   {% if site.posts.size > 0 %}
   <section class="editorial-section blog-archive-section" id="archive" aria-labelledby="archive-heading">
     <div class="editorial-content">
-      <h2 id="archive-heading">Explore the writing</h2>
+      <h2 id="archive-heading">Essay archive</h2>
       <div class="blog-controls" id="blogControls" hidden>
         <div class="blog-search" role="search" aria-label="Search the blog">
           <label for="blogSearch">Search essays</label>
@@ -64,7 +68,7 @@ seo_description: "Blog by A.T. Tiamiyu covering inverse problems, scientific com
         {% assign assigned_topics = post_topics | split: ' ' %}
         {% capture topic_titles %}{% for topic in site.data.blog_topics %}{% if assigned_topics contains topic.id %}{{ topic.title }} {% endif %}{% endfor %}{% endcapture %}
         {% capture search_text %}{{ post.title }} {{ post.description }} {{ post_tags }} {{ topic_titles }} {{ post.search_keywords | join: ' ' }}{% endcapture %}
-        <article data-blog-entry data-topics="{{ post_topics | strip }}" data-search="{{ search_text | strip | escape }}">
+        <article{% if forloop.first %} hidden data-featured{% endif %} data-blog-entry data-topics="{{ post_topics | strip }}" data-search="{{ search_text | strip | escape }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
           <div>
             <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>

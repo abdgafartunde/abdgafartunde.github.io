@@ -6,6 +6,7 @@
     {% assign best_score = -1 %}
     {% assign best_post = nil %}
     {% for candidate in other_posts %}
+      {% if candidate.url == page.previous.url or candidate.url == page.next.url %}{% continue %}{% endif %}
       {% assign candidate_marker = candidate.url | prepend: '|' | append: '|' %}
       {% unless selected_urls contains candidate_marker %}
         {% assign score = 0 %}
@@ -24,6 +25,7 @@
         {% endif %}
       {% endunless %}
     {% endfor %}
+    {% if best_post == nil or best_score == 0 and has_related %}{% break %}{% endif %}
     {% if best_post %}
       {% assign selected_urls = selected_urls | append: best_post.url | append: '|' %}
       {% if best_score > 0 %}{% assign has_related = true %}{% endif %}
@@ -34,6 +36,7 @@
     {% endif %}
   {% endfor %}
 {% endcapture %}
+{% unless selected_urls == '|' %}
 <aside class="post-related" aria-labelledby="related-writing-heading">
   <div class="post-related-heading">
     <p>Continue reading</p>
@@ -42,3 +45,4 @@
   <div class="post-related-list">{{ related_articles }}</div>
   <a class="post-all-writing" href="{{ '/blog/' | relative_url }}#archive">Browse the complete archive <span aria-hidden="true">&rarr;</span></a>
 </aside>
+{% endunless %}

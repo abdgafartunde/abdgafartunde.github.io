@@ -16,7 +16,7 @@ seo_description: "A.T. Tiamiyu’s research experience at Jilin University, doct
     <a href="#recognition">Recognition</a>
     <a href="#service">Service</a>
     <a href="#skills">Skills</a>
-    <a class="experience-cv" href="{{ '/CV.pdf' | relative_url }}">CV (PDF)</a>
+    <a class="experience-cv" href="{{ '/CV.pdf' | relative_url }}">View CV (PDF) <span aria-hidden="true">↗</span></a>
   </nav>
 
   <section class="editorial-section" id="appointments" aria-labelledby="appointments-heading">
@@ -149,11 +149,11 @@ seo_description: "A.T. Tiamiyu’s research experience at Jilin University, doct
 
   <section class="editorial-section" id="recognition" aria-labelledby="recognition-heading">
     <div class="editorial-content">
-      <h2 id="recognition-heading">Awards and scholarships</h2>
+      <h2 id="recognition-heading">Fellowships, scholarships and awards</h2>
       <div class="experience-awards">
-        <article><time>2023 to 2024</time><div><h3>Ernst Mach Grant</h3><p>OeAD, Austria</p></div></article>
-        <article><time>2021 to 2024</time><div><h3>Hong Kong PhD Fellowship Scheme</h3><p>Research Grants Council, Hong Kong</p></div></article>
-        <article><time>2021 to 2025</time><div><h3>Vice-Chancellor's Scholarship</h3><p>The Chinese University of Hong Kong</p></div></article>
+        <article class="research-funding"><time>2023 to 2024</time><div><h3>Ernst Mach Grant</h3><p>OeAD, Austria</p></div></article>
+        <article class="research-funding"><time>2021 to 2024</time><div><h3>Hong Kong PhD Fellowship Scheme</h3><p>Research Grants Council, Hong Kong</p></div></article>
+        <article class="research-funding"><time>2021 to 2025</time><div><h3>Vice-Chancellor's Scholarship</h3><p>The Chinese University of Hong Kong</p></div></article>
         <article><time>2014 to 2017</time><div><h3>MTN Foundation Scholarship</h3><p>MTN Nigeria</p></div></article>
         <article><time>2017</time><div><h3>Best Graduating Student in Mathematics</h3><p>Sir Peter Ojongbede's Prize, Federal University of Technology, Minna</p></div></article>
         <article><time>2017</time><div><h3>National Mathematics Competition for University Students</h3><p>Medal, National Mathematical Centre, Abuja, Nigeria</p></div></article>

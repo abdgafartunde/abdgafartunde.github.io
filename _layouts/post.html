@@ -7,12 +7,13 @@ layout: default
         <a href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">&larr;</span> All writing</a>
     </nav>
 
-    <article class="post-article">
+    {% assign words = content | strip_html | number_of_words %}
+    <article class="post-article"{% if words >= 1000 %} data-long-read{% endif %}>
         <header class="post-header">
             <div class="post-meta-top">
                 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
                 <span class="meta-sep" aria-hidden="true">/</span>
-                <span>{% assign words = content | strip_html | number_of_words %}{% assign read_time = words | divided_by: 200 %}{% if read_time < 1 %}1{% else %}{{ read_time }}{% endif %} min read</span>
+                <span>{% assign read_time = words | divided_by: 200 %}{% if read_time < 1 %}1{% else %}{{ read_time }}{% endif %} min read</span>
             </div>
 
             <h1 class="post-title">{{ page.title }}</h1>

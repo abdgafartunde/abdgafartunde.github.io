@@ -74,61 +74,9 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, regularization, 
 
       <div class="research-publication-list">
 
-        <article class="research-publication">
-          <time datetime="2027">2027</time>
-          <div>
-            <h3>Robust implicit surface reconstruction from complex point clouds and shape transformation via a modified Allen&ndash;Cahn equation</h3>
-            <p class="research-authors">He J. and <strong>Tiamiyu A.T.</strong></p>
-            <p class="research-venue"><em>Engineering Analysis with Boundary Elements</em>, Vol. 194, Article 107199 (January 2027 issue)</p>
-            <p class="research-annotation">A modified Allen&ndash;Cahn formulation for reconstructing implicit surfaces from complex point clouds and transforming shapes.</p>
-            <a class="research-record-link" href="https://doi.org/10.1016/j.enganabound.2026.107199" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article id="spectral-gradient" class="research-publication">
-          <time datetime="2026">2026</time>
-          <div>
-            <h3>A new spectral conjugate gradient method for convex constrained monotone nonlinear equations with application to image restoration</h3>
-            <p class="research-authors">Abdullahi M., Pan K., Halilu A.S., Abubakar A.B., <strong>Tiamiyu A.T.</strong>, and Al-Yaari A.</p>
-            <p class="research-venue"><em>Japan Journal of Industrial and Applied Mathematics</em>, Vol. 43, No. 2, Article 39</p>
-            <p class="research-annotation">A spectral conjugate gradient algorithm for constrained nonlinear equation systems, tested on image deblurring and compressed signal recovery.</p>
-            <a class="research-record-link" href="https://doi.org/10.1007/s13160-026-00778-x" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="research-publication">
-          <time datetime="2026">2026</time>
-          <div>
-            <h3>Accelerated double step-length method for solving monotone nonlinear equations with convex-constraint and application</h3>
-            <p class="research-authors">Abdullahi M., Halilu A.S., Saleh M.A., Almaymuni A.Z., Siamakani S.Y.M., <strong>Tiamiyu A.T.</strong>, and Ibrahim S.M.</p>
-            <p class="research-venue"><em>AIMS Mathematics</em>, Vol. 11, No. 4, pp. 10908&ndash;10935</p>
-            <p class="research-annotation">An accelerated step-length strategy with convergence analysis and numerical tests for signal reconstruction and machine learning problems.</p>
-            <a class="research-record-link" href="https://doi.org/10.3934/math.2026448" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article id="delay-equations" class="research-publication">
-          <time datetime="2025">2025</time>
-          <div>
-            <h3>Physics-informed neural networks in iterative form of nonlinear equations for numerical algorithms and simulations of delay differential equations</h3>
-            <p class="research-authors">He J. and <strong>Tiamiyu A.T.</strong></p>
-            <p class="research-venue"><em>Physica A: Statistical Mechanics and its Applications</em>, Vol. 660, Article 130368</p>
-            <p class="research-annotation">Physics-informed methods for differential equations with time-delay terms, with examples from population dynamics, control, and epidemic modelling.</p>
-            <a class="research-record-link" href="https://doi.org/10.1016/j.physa.2025.130368" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article id="porous-media" class="research-publication">
-          <time datetime="2024">2024</time>
-          <div>
-            <h3>Numerical simulation of time-dependent non-Newtonian compressible fluid flow in porous media: finite element method and time integration approach</h3>
-            <p class="research-authors">Ahmad S. and <strong>Tiamiyu A.T.</strong></p>
-            <p class="research-venue"><em>International Communications in Heat and Mass Transfer</em>, Vol. 159, Part A, Article 107934</p>
-            <p class="research-annotation">Finite element simulation of compressible non-Newtonian flow through porous media, with relevance to reservoir simulation and industrial filtration.</p>
-            <a class="research-record-link" href="https://doi.org/10.1016/j.icheatmasstransfer.2024.107934" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
+        {% for paper in site.data.publications %}
+        {% include publication.html %}
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -141,16 +89,24 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, regularization, 
 
       <div class="research-project-list">
         <article id="eitkit">
-          <p class="research-project-meta">Reconstruction toolkit · Active</p>
+          <a class="software-result" href="{{ '/assets/images/eitkit-reconstructions.png' | relative_url }}">
+            <img src="{{ '/assets/images/eitkit-reconstructions.png' | relative_url }}" width="2400" height="750" loading="lazy" alt="Known conductivity and reconstructions using Tikhonov and total variation regularization">
+            <span>View figure <span aria-hidden="true">↗</span></span>
+          </a>
+          <p class="research-project-meta">Reconstruction toolkit</p>
           <h3><a href="https://github.com/abdgafartunde/eit-reconstruction-toolkit" target="_blank" rel="noopener">eitkit: EIT Reconstruction Toolkit</a></h3>
-          <p>Forward simulation, adjoint-based Jacobians, and classical reconstruction for two-dimensional Electrical Impedance Tomography, including Tikhonov regularization with L-curve parameter selection, and total variation (ADMM).</p>
+          <p>Reconstructs conductivity from boundary measurements using Tikhonov or total variation regularization. Includes adjoint-based Jacobians and an L-curve parameter selection tool.</p>
           <div class="research-project-links">
             <a href="https://github.com/abdgafartunde/eit-reconstruction-toolkit" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://doi.org/10.5281/zenodo.21037312" target="_blank" rel="noopener">Zenodo <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article>
-          <p class="research-project-meta">Computational imaging · Active</p>
+          <a class="software-result" href="{{ '/assets/images/software/medimg-mri.png' | relative_url }}">
+            <img src="{{ '/assets/images/software/medimg-mri.png' | relative_url }}" width="2685" height="654" loading="lazy" alt="MRI reconstructions of a synthetic phantom from undersampled data">
+            <span>View figure <span aria-hidden="true">↗</span></span>
+          </a>
+          <p class="research-project-meta">Computational imaging</p>
           <h3><a href="https://github.com/abdgafartunde/medical-imaging" target="_blank" rel="noopener">medimg: Compressed Sensing for MRI and CT</a></h3>
           <p>Compressed sensing and sparse recovery algorithms for accelerated MRI and sparse-view CT reconstruction.</p>
           <div class="research-project-links">
@@ -159,16 +115,24 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, regularization, 
           </div>
         </article>
         <article>
-          <p class="research-project-meta">Optimization for imaging · Active</p>
+          <a class="software-result" href="{{ '/assets/images/software/imrestore-deblurring.png' | relative_url }}">
+            <img src="{{ '/assets/images/software/imrestore-deblurring.png' | relative_url }}" width="1350" height="450" loading="lazy" alt="Original, blurred and restored Shepp–Logan phantom">
+            <span>View figure <span aria-hidden="true">↗</span></span>
+          </a>
+          <p class="research-project-meta">Optimization for imaging</p>
           <h3><a href="https://github.com/abdgafartunde/image-restoration-toolkit" target="_blank" rel="noopener">imrestore: Image Restoration Toolkit</a></h3>
-          <p>Adaptive gradient descent, inertial quasi-Newton forward-backward splitting, and primal-dual algorithms with linesearch for total-variation image denoising and deblurring, reimplemented from four research papers.</p>
+          <p>Denoises and deblurs images using total variation regularization. Compares adaptive gradient, quasi-Newton and primal–dual methods.</p>
           <div class="research-project-links">
             <a href="https://github.com/abdgafartunde/image-restoration-toolkit" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://doi.org/10.5281/zenodo.23363421" target="_blank" rel="noopener">Zenodo <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article>
-          <p class="research-project-meta">Geophysical inversion · Active</p>
+          <a class="software-result" href="{{ '/assets/images/software/ertkit-sounding.png' | relative_url }}">
+            <img src="{{ '/assets/images/software/ertkit-sounding.png' | relative_url }}" width="880" height="664" loading="lazy" alt="Synthetic electrical sounding data and the fitted three-layer response">
+            <span>View figure <span aria-hidden="true">↗</span></span>
+          </a>
+          <p class="research-project-meta">Geophysical inversion</p>
           <h3><a href="https://github.com/abdgafartunde/ertkit" target="_blank" rel="noopener">ertkit: Resistivity Imaging for Groundwater</a></h3>
           <p>Inverts vertical electrical sounding data for groundwater exploration and reports the depth of investigation and uncertainty for each model.</p>
           <div class="research-project-links">
@@ -178,7 +142,11 @@ seo_description: "Research by A.T. Tiamiyu on inverse problems, regularization, 
           </div>
         </article>
         <article>
-          <p class="research-project-meta">Computational geophysics · Active</p>
+          <a class="software-result" href="{{ '/assets/images/seismic-inversion-ml-transfer.png' | relative_url }}">
+            <img src="{{ '/assets/images/seismic-inversion-ml-transfer.png' | relative_url }}" width="1995" height="1102" loading="lazy" alt="Seismic velocity reconstructions in a synthetic transfer experiment">
+            <span>View figure <span aria-hidden="true">↗</span></span>
+          </a>
+          <p class="research-project-meta">Computational geophysics</p>
           <h3><a href="{{ '/research/seismic-inversion-ml/' | relative_url }}">FWIKit</a></h3>
           <p>Recovering subsurface wave speeds from seismic recordings using classical full-waveform inversion, neural networks and hybrid refinement.</p>
           <div class="research-project-links">

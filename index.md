@@ -42,14 +42,11 @@ seo_description: "A.T. Tiamiyu’s research and software in inverse problems, re
   </nav>
 
   <section class="home-editorial-section" aria-labelledby="work-heading">
-    <div class="home-section-label">
-      <p>Selected work</p>
-    </div>
     <div class="home-section-content">
-      <h2 id="work-heading">Software and publications</h2>
+      <h2 id="work-heading">Selected work</h2>
       <div class="home-research-feature">
-        <h3>Reconstructing the interior from boundary measurements</h3>
-        <p>Electrical impedance tomography uses electrical measurements at the boundary to infer conductivity inside an object. This eitkit example compares two ways of regularizing that reconstruction.</p>
+        <h3>Reconstructing conductivity from boundary measurements</h3>
+        <p>How much detail can we recover from measurements taken on the surface? In this electrical impedance tomography example from <strong>eitkit</strong>, total variation preserves sharper boundaries than Tikhonov regularization.</p>
         <figure class="research-visual">
           <div class="research-visual-panels">
             <svg viewBox="0 60 800 690" role="img" aria-labelledby="eit-known-title eit-known-desc">
@@ -68,22 +65,22 @@ seo_description: "A.T. Tiamiyu’s research and software in inverse problems, re
               <image href="{{ '/assets/images/eitkit-reconstructions.png' | relative_url }}" width="2400" height="750"/>
             </svg>
           </div>
-          <figcaption>Synthetic eitkit demonstration with 16 electrodes and 45 dB signal-to-noise ratio. Data were simulated on the reconstruction mesh. Panels show the known conductivity, Tikhonov reconstruction and total-variation reconstruction. <a href="{{ '/assets/images/eitkit-reconstructions.png' | relative_url }}">View the full figure</a>.</figcaption>
+          <figcaption>Known conductivity, Tikhonov and total variation, in order. Synthetic data from 16 electrodes with a 45 dB signal-to-noise ratio, simulated on the reconstruction mesh. <a href="{{ '/assets/images/eitkit-reconstructions.png' | relative_url }}">View the full figure</a>.</figcaption>
         </figure>
         <a class="home-inline-link" href="https://github.com/abdgafartunde/eit-reconstruction-toolkit/blob/442d581/scripts/reconstruct_and_plot.py" target="_blank" rel="noopener">Explore the eitkit example <span aria-hidden="true">↗</span></a>
       </div>
       <div class="home-work-list">
         <article class="home-work-item">
-          <p class="home-work-meta">Open-source software · 2026</p>
-          <h3><a href="https://github.com/abdgafartunde/medical-imaging" target="_blank" rel="noopener">medimg</a></h3>
-          <p>Compressed sensing reconstruction methods for accelerated MRI and CT.</p>
-          <a class="home-work-link" href="https://doi.org/10.5281/zenodo.21321199" target="_blank" rel="noopener">Software record <span aria-hidden="true">↗</span></a>
+          <p class="home-work-meta work-software">Open-source software · 2026</p>
+          <h3><a href="{{ '/research/seismic-inversion-ml/' | relative_url }}">FWIKit</a></h3>
+          <p>FWIKit compares classical, learned and hybrid methods for reconstructing subsurface wave speeds from seismic recordings.</p>
+          <a class="home-work-link" href="https://doi.org/10.5281/zenodo.25182105" target="_blank" rel="noopener">Software record on Zenodo <span aria-hidden="true">↗</span></a>
         </article>
         <article class="home-work-item">
-          <p class="home-work-meta">Journal article · January 2027 issue</p>
+          <p class="home-work-meta work-paper">Journal article · January 2027 issue</p>
           <h3><a href="https://doi.org/10.1016/j.enganabound.2026.107199" target="_blank" rel="noopener">Robust implicit surface reconstruction from complex point clouds</a></h3>
           <p>A modified Allen&ndash;Cahn approach to surface reconstruction and shape transformation, published in <em>Engineering Analysis with Boundary Elements</em>.</p>
-          <a class="home-work-link" href="{{ '/research/' | relative_url }}">See all research <span aria-hidden="true">→</span></a>
+          <a class="home-work-link" href="{{ '/research/' | relative_url }}#publications">Selected publications <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -92,9 +89,8 @@ seo_description: "A.T. Tiamiyu’s research and software in inverse problems, re
   {% assign recent_posts = site.posts | sort: 'date' | reverse %}
   {% if recent_posts.size > 0 %}
   <section class="home-editorial-section" aria-labelledby="writing-heading">
-    <div class="home-section-label"><p>Recent writing</p></div>
     <div class="home-section-content">
-      <h2 id="writing-heading">Notes from research and academic life</h2>
+      <h2 id="writing-heading">Recent writing</h2>
       <div class="home-writing-list">
         {% for post in recent_posts limit:2 %}
         <article>
@@ -110,11 +106,8 @@ seo_description: "A.T. Tiamiyu’s research and software in inverse problems, re
   {% endif %}
 
   <section class="home-editorial-section" aria-labelledby="updates-heading">
-    <div class="home-section-label">
-      <p>Recent activity</p>
-    </div>
     <div class="home-section-content">
-      <h2 id="updates-heading">Latest updates</h2>
+      <h2 id="updates-heading">Updates</h2>
       <div class="home-update-list">
         {% for update in site.data.activity limit:3 %}
         <article>
